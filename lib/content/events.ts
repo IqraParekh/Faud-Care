@@ -110,6 +110,24 @@ export async function getPublishedEvents(): Promise<{
   return { events: (data as Row[]).map((r) => rowToEvent(r, names)), categories }
 }
 
+/** One published event by id (used by the registration page). */
+export async function getPublishedEventById(id: string): Promise<FuadEvent | null> {
+  const supabase = getSupabasePublicClient()
+  if (!supabase) return null
+
+  const { data, error } = await supabase
+    .from('events')
+    .select('*')
+    .eq('id', id)
+    .eq('published', true)
+    .maybeSingle()
+
+  if (error || !data) return null
+  const categories = await getActiveCategories()
+  const names = new Map(categories.map((c) => [c.id, c.name]))
+  return rowToEvent(data as Row, names)
+}
+
 /** Fixed, locale-independent date format so server and browser always agree. */
 export function formatEventDate(iso: string): string {
   if (!iso) return ''
