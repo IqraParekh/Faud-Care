@@ -55,24 +55,9 @@ export function RegistrationEmbed({ src, eventTitle }: Props) {
         </span>
         <h2 className="text-2xl text-navy sm:text-3xl">You&rsquo;re registered. Thank you!</h2>
         <p className="max-w-md text-pretty leading-relaxed text-muted-foreground">
-          We&rsquo;ve received your registration for <strong className="text-navy">{eventTitle}</strong>. You’re Registered! 🤍
-
-Thank you for registering for The Power of the Pause.
-
-Your spot is reserved for our online session on 12 December at 4:30 PM, in shā Allah.
-
-━━━━━━━━━━━━━━━━━━
-JOIN THE FUAD CHANNEL
-━━━━━━━━━━━━━━━━━━
-
-Join our WhatsApp Channel to receive webinar updates and stay connected with FUAD:
-
-👉 https://whatsapp.com/channel/0029Vb9ZBgoCBtx5ymITyy3H
-
-━━━━━━━━━━━━━━━━━━
-SUPPORT FUAD
-━━━━━━━━━━━━━━━━━━
-
+          We&rsquo;ve received your registration for <strong className="text-navy">{eventTitle}</strong> 
+      <strong SUPPORT FUAD </strong> </p> <br>
+<p>    
 This session is completely FREE and open to everyone.
 
 If you would like to support our initiative and help us continue creating meaningful spaces like this, you may contribute any amount you feel comfortable with.
