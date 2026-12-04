@@ -55,8 +55,39 @@ export function RegistrationEmbed({ src, eventTitle }: Props) {
         </span>
         <h2 className="text-2xl text-navy sm:text-3xl">You&rsquo;re registered. Thank you!</h2>
         <p className="max-w-md text-pretty leading-relaxed text-muted-foreground">
-          We&rsquo;ve received your registration for <strong className="text-navy">{eventTitle}</strong>. If we need
-          anything else, or when the event details are confirmed, we&rsquo;ll get in touch with you.
+          We&rsquo;ve received your registration for <strong className="text-navy">{eventTitle}</strong>. You’re Registered! 🤍
+
+Thank you for registering for The Power of the Pause.
+
+Your spot is reserved for our online session on 12 December at 4:30 PM, in shā Allah.
+
+━━━━━━━━━━━━━━━━━━
+JOIN THE FUAD CHANNEL
+━━━━━━━━━━━━━━━━━━
+
+Join our WhatsApp Channel to receive webinar updates and stay connected with FUAD:
+
+👉 https://whatsapp.com/channel/0029Vb9ZBgoCBtx5ymITyy3H
+
+━━━━━━━━━━━━━━━━━━
+SUPPORT FUAD
+━━━━━━━━━━━━━━━━━━
+
+This session is completely FREE and open to everyone.
+
+If you would like to support our initiative and help us continue creating meaningful spaces like this, you may contribute any amount you feel comfortable with.
+
+There is no fixed fee and no obligation to contribute. Your presence, participation, and even sharing this initiative with someone who may benefit are valuable forms of support.
+
+Support details:
+FUAD
+Meezan Bank 
+01130115981195
+PK85MEZN0001130115981195
+We look forward to having you with us. 🌿
+
+12 December 2026 | 4:30 PM | Online
+FUAD, we&rsquo;ll get in touch with you.
         </p>
         <div className="mt-2 flex flex-col gap-3 sm:flex-row">
           <Link href="/events" className={cn(ctaVariants({ variant: 'primary', size: 'md' }))}>
