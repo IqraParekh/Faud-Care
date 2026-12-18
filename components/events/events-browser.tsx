@@ -2,9 +2,11 @@
 
 import { useMemo, useState } from 'react'
 import Image from 'next/image'
-import { ArrowUpRight, CalendarDays, Clock, MapPin, Monitor } from 'lucide-react'
+import Link from 'next/link'
+import { ArrowRight, ArrowUpRight, CalendarDays, Clock, MapPin, Monitor } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ctaVariants } from '@/components/ui/cta'
+import { isGoogleFormUrl } from '@/lib/google-form'
 
 export type BrowserEvent = {
   id: string
@@ -199,15 +201,26 @@ function EventCard({ event }: { event: BrowserEvent }) {
 
         {event.registrationUrl && (
           <div className="mt-auto pt-2">
-            <a
-              href={event.registrationUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(ctaVariants({ variant: event.status === 'upcoming' ? 'primary' : 'outline', size: 'sm' }))}
-            >
-              {event.ctaLabel}
-              <ArrowUpRight className="size-4" aria-hidden="true" />
-            </a>
+            {isGoogleFormUrl(event.registrationUrl) ? (
+              // Google Forms open inside the site, on the event's own registration page.
+              <Link
+                href={`/events/${event.id}/register`}
+                className={cn(ctaVariants({ variant: event.status === 'upcoming' ? 'primary' : 'outline', size: 'sm' }))}
+              >
+                {event.ctaLabel}
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+            ) : (
+              <a
+                href={event.registrationUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(ctaVariants({ variant: event.status === 'upcoming' ? 'primary' : 'outline', size: 'sm' }))}
+              >
+                {event.ctaLabel}
+                <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            )}
           </div>
         )}
       </div>

@@ -31,3 +31,45 @@ To learn more, take a look at the following resources:
 - [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
 - [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 - [v0 Documentation](https://v0.app/docs) - learn about v0 and how to use it.
+
+## Event registration (embedded Google Form)
+
+The "Register" button on an event opens `/events/<id>/register`, which embeds the
+event's Google Form (the *Registration link* set in Admin → Events) inside the site.
+Submissions still go to Google, so the linked Google Sheet keeps filling as before.
+
+Google Form setup checklist:
+- Responses → *Link to Sheets* stays on (nothing changes there).
+- Settings → turn **off** "Restrict to users in your organisation" and "Limit to 1 response"
+  (both force a Google sign-in, which will not work inside an embed).
+- Avoid file-upload questions (they also require sign-in).
+- Customise → set the theme colour/background/font to match the site (sage / ivory).
+- Settings → Presentation → write a friendly confirmation message.
+- Single-page forms get the FUAD.Care "You're registered" screen automatically.
+  For multi-page forms, rely on the Google confirmation message instead.
+- Non-Google links (Zoom, YouTube…) keep opening in a new tab.
+
+## Quizzes (/quiz)
+
+Two no-login quizzes: `/quiz/coping` and `/quiz/relationships`. Every result has its own
+shareable URL (for example `/quiz/coping/fixer`, or a tie such as `/quiz/coping/fixer-and-connector`)
+plus auto-generated share images at `/quiz/<quiz>/<result>/image?format=post|story|og`.
+
+**Editing wording (no code):** everything lives in `content/quizzes/`.
+- `coping.json`, `relationships.json`: questions, options, results, check-in question and support
+  message, closing line. Each option's hidden letter (A–D) decides the result; letters are never shown.
+- `ui.json`: button labels, the disclaimer, tie headings, email-signup text.
+- `settings.json`: `showReflections` (true/false) switches the faith reflection line on every
+  result; `emailSignup` (true/false) shows or hides the optional email box.
+- Urdu later: copy the `"en"` block inside `translations` to `"ur"` and translate it (do the same in `ui.json`).
+- Helplines: fill `checkIn.support.helpline` in each quiz file. It shows inside the support message
+  only when it is not empty.
+
+**Privacy:** answers and the check-in answer exist only in the browser tab's memory. They are not
+stored, sent, put in the URL or passed to analytics. The only thing saved is an optional email
+(table `quiz_signups`, created by `supabase/updates-quiz-signups.sql`; run it once in Supabase).
+
+**Analytics:** `lib/quiz/analytics.ts` sends anonymous events (`quiz_start`, `quiz_question`,
+`quiz_complete` with the result, `quiz_click`, `quiz_share`) to Plausible, GA4 or a dataLayer if one is
+installed on the site. None is installed today, so nothing is recorded until you add one (after cookie
+consent, if the tool needs it). UTM tags on links to the quiz are picked up by that tool.

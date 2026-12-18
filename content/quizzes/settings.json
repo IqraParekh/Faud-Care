@@ -1,0 +1,6 @@
+{
+  "_help": "showReflections: true shows the optional faith reflection line on every result, false hides it everywhere. emailSignup: false hides the optional email box. defaultLocale: language used when a quiz has no translation for the visitor's language.",
+  "showReflections": true,
+  "emailSignup": true,
+  "defaultLocale": "en"
+}

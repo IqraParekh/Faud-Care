@@ -1,0 +1,236 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { Download, HeartHandshake, Lightbulb, Link2, Share2, Sparkles, Telescope } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { siteConfig } from '@/lib/site-config'
+import { ctaVariants } from '@/components/ui/cta'
+import { BookingButton } from '@/components/booking-button'
+import { EmailSignup } from '@/components/quiz/email-signup'
+import { track } from '@/lib/quiz/analytics'
+import { comboSlug, shortName, tieHeading } from '@/lib/quiz/scoring'
+import type { ResolvedQuiz } from '@/lib/quiz/types'
+
+type Props = {
+  quiz: ResolvedQuiz
+  /** Winning type slugs, in A–D order. One item = a clear result; more = a tie. */
+  typeSlugs: string[]
+  /** 'fresh' = just finished in this browser; 'shared' = opened from a result link. */
+  mode: 'fresh' | 'shared'
+  /** Show the gentle support message above the result (never stored or sent). */
+  showSupport?: boolean
+  onRetake?: () => void
+}
+
+export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetake }: Props) {
+  const { ui, copy } = quiz
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (mode === 'fresh') headingRef.current?.focus()
+  }, [mode])
+
+  const results = typeSlugs.map((s) => copy.results[s]).filter(Boolean)
+  const multiple = results.length > 1
+  const heading = multiple ? tieHeading(results.map(shortName), ui as { tieTwo: string; tieMany: string }) : results[0]?.name
+
+  const combo = comboSlug(typeSlugs)
+  const resultPath = `/quiz/${quiz.slug}/${combo}`
+  const shareUrl = `${siteConfig.url}${resultPath}?utm_source=share&utm_medium=result&utm_campaign=${quiz.slug}`
+
+  async function onShare() {
+    track('quiz_share', { quiz: quiz.slug, method: 'link' })
+    const data = { title: heading, text: copy.title, url: shareUrl }
+    try {
+      if (typeof navigator.share === 'function') {
+        await navigator.share(data)
+        return
+      }
+      await navigator.clipboard.writeText(shareUrl)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2500)
+    } catch {
+      // Sharing was cancelled, or the browser blocked it. Nothing to do.
+    }
+  }
+
+  const click = (button: string) => () => track('quiz_click', { quiz: quiz.slug, button })
+
+  return (
+    <div className="flex flex-col gap-8">
+      {showSupport && (
+        <section
+          aria-label="Support"
+          className="flex flex-col gap-4 rounded-3xl border border-beige bg-beige/30 p-6 sm:p-7"
+        >
+          <div className="flex items-start gap-3">
+            <HeartHandshake className="mt-0.5 size-6 shrink-0 text-sage" aria-hidden="true" />
+            <p className="text-pretty leading-relaxed text-navy">{copy.checkIn.support.text}</p>
+          </div>
+          {copy.checkIn.support.helpline && (
+            <p className="whitespace-pre-line text-pretty rounded-2xl bg-card px-4 py-3 text-sm leading-relaxed text-navy">
+              {copy.checkIn.support.helpline}
+            </p>
+          )}
+          <span className="w-fit" onClickCapture={click('support')}>
+            <BookingButton label={copy.checkIn.support.ctaLabel} variant="navy" size="sm" />
+          </span>
+        </section>
+      )}
+
+      {mode === 'shared' && (
+        <p className="text-pretty rounded-2xl bg-secondary/50 px-5 py-4 text-sm text-navy">{ui.sharedIntro}</p>
+      )}
+
+      <article className="flex flex-col gap-6 rounded-3xl border border-border bg-card p-6 sm:p-9">
+        <header className="flex flex-col gap-3">
+          <span className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-sage">
+            <span className="h-px w-6 bg-sage/60" aria-hidden="true" />
+            {ui.resultEyebrow} · {copy.shortTitle}
+          </span>
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="text-balance text-3xl leading-[1.15] text-navy outline-none sm:text-4xl"
+          >
+            {heading}
+          </h1>
+        </header>
+
+        {results.map((r, i) => (
+          <div key={typeSlugs[i]} className={cn('flex flex-col gap-5', multiple && 'border-t border-border pt-6')}>
+            {multiple ? (
+              <h2 className="text-2xl text-navy">{r.name}</h2>
+            ) : null}
+            <p className="text-pretty text-lg leading-relaxed text-navy/85">{r.summary}</p>
+
+            <dl className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl bg-sage/10 p-5">
+                <dt className="flex items-center gap-2 text-sm font-semibold text-navy">
+                  <Sparkles className="size-4 text-sage" aria-hidden="true" />
+                  {ui.yourStrength}
+                </dt>
+                <dd className="mt-2 text-pretty text-sm leading-relaxed text-navy/80">{r.strength}</dd>
+              </div>
+              <div className="rounded-2xl bg-beige/30 p-5">
+                <dt className="flex items-center gap-2 text-sm font-semibold text-navy">
+                  <Telescope className="size-4 text-teal" aria-hidden="true" />
+                  {ui.yourBlindSpot}
+                </dt>
+                <dd className="mt-2 text-pretty text-sm leading-relaxed text-navy/80">{r.blindSpot}</dd>
+              </div>
+            </dl>
+
+            <div className="rounded-2xl border border-sage/40 p-5">
+              <p className="flex items-center gap-2 text-sm font-semibold text-navy">
+                <Lightbulb className="size-4 text-sage" aria-hidden="true" />
+                {ui.tryThis}
+              </p>
+              <p className="mt-2 text-pretty leading-relaxed text-navy/85">{r.tryThis}</p>
+            </div>
+
+            {quiz.showReflections && r.reflection && (
+              <blockquote className="border-l-2 border-sage/60 pl-4 text-pretty text-sm italic leading-relaxed text-muted-foreground">
+                <span className="sr-only">{ui.reflection}: </span>
+                {r.reflection}
+              </blockquote>
+            )}
+          </div>
+        ))}
+
+        <div className="flex flex-col items-start gap-4 border-t border-border pt-6">
+          <p className="text-pretty leading-relaxed text-navy/85">{copy.closing.text}</p>
+          <Link
+            href={copy.closing.ctaHref}
+            onClick={click('explore_fuad')}
+            className={cn(ctaVariants({ variant: 'outline', size: 'sm' }))}
+          >
+            {copy.closing.ctaLabel}
+          </Link>
+        </div>
+      </article>
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <span onClickCapture={click('book_session')} className="contents">
+          <BookingButton label={ui.bookSession} variant="primary" size="md" />
+        </span>
+        <Link
+          href="/events"
+          onClick={click('workshops')}
+          className={cn(ctaVariants({ variant: 'navy', size: 'md' }))}
+        >
+          {ui.exploreWorkshops}
+        </Link>
+        {mode === 'fresh' ? (
+          <button
+            type="button"
+            onClick={() => {
+              track('quiz_click', { quiz: quiz.slug, button: 'retake' })
+              onRetake?.()
+            }}
+            className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}
+          >
+            {ui.retake}
+          </button>
+        ) : (
+          <Link
+            href={`/quiz/${quiz.slug}`}
+            onClick={click('take_this')}
+            className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}
+          >
+            {ui.takeThis}
+          </Link>
+        )}
+        <Link
+          href={`/quiz/${quiz.otherSlug}`}
+          onClick={click('take_other')}
+          className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}
+        >
+          {ui.takeOther}
+        </Link>
+      </div>
+
+      <section aria-labelledby="quiz-share-heading" className="rounded-3xl border border-border bg-card p-6 sm:p-8">
+        <h2 id="quiz-share-heading" className="text-xl text-navy">
+          {ui.shareHeading}
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">{ui.shareNote}</p>
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <button type="button" onClick={onShare} className={cn(ctaVariants({ variant: 'primary', size: 'sm' }))}>
+            {copied ? <Link2 className="size-4" aria-hidden="true" /> : <Share2 className="size-4" aria-hidden="true" />}
+            {copied ? ui.copied : ui.shareLink}
+          </button>
+          <a
+            href={`${resultPath}/image?format=post&download=1`}
+            download
+            onClick={() => track('quiz_share', { quiz: quiz.slug, method: 'download_post' })}
+            className={cn(ctaVariants({ variant: 'outline', size: 'sm' }))}
+          >
+            <Download className="size-4" aria-hidden="true" />
+            {ui.downloadPost}
+          </a>
+          <a
+            href={`${resultPath}/image?format=story&download=1`}
+            download
+            onClick={() => track('quiz_share', { quiz: quiz.slug, method: 'download_story' })}
+            className={cn(ctaVariants({ variant: 'outline', size: 'sm' }))}
+          >
+            <Download className="size-4" aria-hidden="true" />
+            {ui.downloadStory}
+          </a>
+        </div>
+        <span aria-live="polite" className="sr-only">
+          {copied ? ui.copied : ''}
+        </span>
+      </section>
+
+      {quiz.emailSignup && <EmailSignup ui={ui} source={quiz.slug} />}
+
+      <p className="text-pretty text-center text-xs leading-relaxed text-muted-foreground">
+        {ui.disclaimer}
+      </p>
+    </div>
+  )
+}

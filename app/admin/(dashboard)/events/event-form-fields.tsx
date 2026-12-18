@@ -51,7 +51,7 @@ export function EventFormFields({
         <Field label="Button text" hint="e.g. Register, Join on Zoom, Watch recording">
           <TextInput name="cta_label" defaultValue={event?.ctaLabel ?? 'Register'} />
         </Field>
-        <Field label="Registration link" hint="Leave empty to hide the button">
+        <Field label="Registration link" hint="Paste the Google Form link: it opens inside the site. Other links open in a new tab. Leave empty to hide the button">
           <TextInput name="registration_url" type="url" defaultValue={event?.registrationUrl} placeholder="https://" />
         </Field>
       </div>

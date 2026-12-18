@@ -1,0 +1,299 @@
+{
+  "slug": "coping",
+  "otherQuiz": "relationships",
+  "types": [
+    {
+      "letter": "A",
+      "slug": "fixer"
+    },
+    {
+      "letter": "B",
+      "slug": "processor"
+    },
+    {
+      "letter": "C",
+      "slug": "connector"
+    },
+    {
+      "letter": "D",
+      "slug": "pauser"
+    }
+  ],
+  "checkInSupportOnAnswers": [
+    2,
+    3
+  ],
+  "translations": {
+    "en": {
+      "title": "What's your coping style under stress?",
+      "shortTitle": "Coping style",
+      "description": "Everyone has a go-to move when life gets heavy. Find out yours in about 2 minutes.",
+      "intro": "Everyone has a go-to move when life gets heavy. Answer with your first instinct, not the answer you think is best. 10 questions, about 2 minutes.",
+      "questions": [
+        {
+          "text": "It's 11pm and a stressful message lands on your phone. You...",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Start drafting a reply or a plan right away"
+            },
+            {
+              "letter": "B",
+              "text": "Replay it in your head, trying to work out how you feel"
+            },
+            {
+              "letter": "C",
+              "text": "Screenshot it to a friend: \"Can you believe this?\""
+            },
+            {
+              "letter": "D",
+              "text": "Put the phone down and deal with it tomorrow"
+            }
+          ]
+        },
+        {
+          "text": "A big deadline is three days away and you're behind.",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Break it into tasks and make a timetable"
+            },
+            {
+              "letter": "B",
+              "text": "Feel the pressure heavily and need to settle yourself before starting"
+            },
+            {
+              "letter": "C",
+              "text": "Ask someone to check in on you or work alongside you"
+            },
+            {
+              "letter": "D",
+              "text": "Suddenly find yourself cleaning, scrolling, anything but the task"
+            }
+          ]
+        },
+        {
+          "text": "Someone you love seems upset with you and you don't know why.",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Ask them directly so you can sort it out"
+            },
+            {
+              "letter": "B",
+              "text": "Go quiet and reflect on what you might have done"
+            },
+            {
+              "letter": "C",
+              "text": "Ask someone close to you what they think is going on"
+            },
+            {
+              "letter": "D",
+              "text": "Give it space and hope it blows over"
+            }
+          ]
+        },
+        {
+          "text": "Your plans fall through at the last minute.",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Immediately start looking for plan B"
+            },
+            {
+              "letter": "B",
+              "text": "Feel the disappointment and let yourself sit with it"
+            },
+            {
+              "letter": "C",
+              "text": "Call someone to vent or make new plans together"
+            },
+            {
+              "letter": "D",
+              "text": "Shrug and switch to something comforting: a snack, a show, a nap"
+            }
+          ]
+        },
+        {
+          "text": "After a really hard day, what helps most?",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Writing tomorrow's to-do list so things feel under control"
+            },
+            {
+              "letter": "B",
+              "text": "Quiet time alone to make sense of it all"
+            },
+            {
+              "letter": "C",
+              "text": "Talking it through with someone who gets it"
+            },
+            {
+              "letter": "D",
+              "text": "Switching off completely"
+            }
+          ]
+        },
+        {
+          "text": "You receive some critical feedback.",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Make a list of what to change"
+            },
+            {
+              "letter": "B",
+              "text": "Feel it deeply; it stays with you for days"
+            },
+            {
+              "letter": "C",
+              "text": "Ask others whether they think it was fair"
+            },
+            {
+              "letter": "D",
+              "text": "Brush it off and try not to think about it"
+            }
+          ]
+        },
+        {
+          "text": "A friend says, \"You seem stressed.\" Your first thought:",
+          "options": [
+            {
+              "letter": "A",
+              "text": "\"I am, but I've got it handled.\""
+            },
+            {
+              "letter": "B",
+              "text": "\"Do I? I need to figure out what's going on with me.\""
+            },
+            {
+              "letter": "C",
+              "text": "\"Thank you for noticing. Can we talk?\""
+            },
+            {
+              "letter": "D",
+              "text": "\"I'm fine.\" (and you change the subject)"
+            }
+          ]
+        },
+        {
+          "text": "When a problem has no clear solution, you tend to...",
+          "options": [
+            {
+              "letter": "A",
+              "text": "Keep trying new angles until something works"
+            },
+            {
+              "letter": "B",
+              "text": "Feel stuck and keep turning it over in your mind"
+            },
+            {
+              "letter": "C",
+              "text": "Look for someone who has been through it"
+            },
+            {
+              "letter": "D",
+              "text": "Stop thinking about it until you have to"
+            }
+          ]
+        },
+        {
+          "text": "After a stressful week, your phone shows...",
+          "options": [
+            {
+              "letter": "A",
+              "text": "A notes app full of lists and reminders"
+            },
+            {
+              "letter": "B",
+              "text": "Long journal entries or voice notes to yourself"
+            },
+            {
+              "letter": "C",
+              "text": "Long chats with your people"
+            },
+            {
+              "letter": "D",
+              "text": "Hours of screen time on reels"
+            }
+          ]
+        },
+        {
+          "text": "The advice you'd most likely give a struggling friend:",
+          "options": [
+            {
+              "letter": "A",
+              "text": "\"Let's make a plan.\""
+            },
+            {
+              "letter": "B",
+              "text": "\"It's okay to feel this. Take your time.\""
+            },
+            {
+              "letter": "C",
+              "text": "\"You don't have to go through this alone.\""
+            },
+            {
+              "letter": "D",
+              "text": "\"Take a break. It'll look different tomorrow.\""
+            }
+          ]
+        }
+      ],
+      "checkIn": {
+        "question": "Over the past two weeks, how often have you felt overwhelmed or unable to cope?",
+        "options": [
+          "Rarely",
+          "Sometimes",
+          "Often",
+          "Most days"
+        ],
+        "support": {
+          "text": "You mentioned feeling overwhelmed often lately. That's worth paying attention to, and you don't have to carry it alone. Speaking with a counselor can help.",
+          "helpline": "",
+          "ctaLabel": "Book a session"
+        }
+      },
+      "closing": {
+        "text": "Most people use a mix of all four. Your result shows your go-to, not your limit. Want to build a fuller toolkit? Fuad's counselors and workshops can help.",
+        "ctaLabel": "Explore Fuad",
+        "ctaHref": "/"
+      },
+      "results": {
+        "fixer": {
+          "name": "The Fixer",
+          "summary": "You meet stress with action. When something goes wrong, you're already making the plan.",
+          "strength": "Practical and steady in a crisis. Problems don't linger long with you.",
+          "blindSpot": "Some things can't be fixed, only felt. Feelings you park for later tend to pile up, and others may feel rushed when they just want to be heard.",
+          "tryThis": "Before jumping in, ask yourself: \"Is this a problem to solve or a feeling to feel?\"",
+          "reflection": "\"Tie your camel, then trust.\" Effort and reliance on Allah go together. (Tirmidhi 2517)"
+        },
+        "processor": {
+          "name": "The Processor",
+          "summary": "You feel things deeply and need to understand them before you can move on.",
+          "strength": "Self-aware and empathic. Your decisions are thoughtful because you've sat with them.",
+          "blindSpot": "Reflection can slide into rumination, replaying the same thoughts without reaching an answer.",
+          "tryThis": "Give yourself 15 minutes of thinking time, then choose one small action, however small.",
+          "reflection": "\"Verily, in the remembrance of Allah do hearts find rest.\" (Quran 13:28)"
+        },
+        "connector": {
+          "name": "The Connector",
+          "summary": "You turn to your people. Stress feels lighter when it's shared.",
+          "strength": "Social support is one of the strongest protective factors in resilience research, and you use it naturally. People feel close to you.",
+          "blindSpot": "Leaning on others' opinions before your own, or venting in loops that keep the stress alive.",
+          "tryThis": "After talking it through, end with: \"So what's one thing I'll do?\"",
+          "reflection": "\"Cooperate in righteousness and piety.\" (Quran 5:2)"
+        },
+        "pauser": {
+          "name": "The Pauser",
+          "summary": "You step back. When things get heavy, your instinct is to rest, distract or wait it out.",
+          "strength": "You don't react in the heat of the moment, and you know rest matters.",
+          "blindSpot": "Avoidance brings relief now but tends to add stress later, as things build up quietly.",
+          "tryThis": "Pause with a return time: \"I'll come back to this at 4pm.\" The break is fine; the return is the key.",
+          "reflection": "\"Your body has a right over you.\" Rest is valued; so is returning to what needs you. (Bukhari 1975)"
+        }
+      }
+    }
+  }
+}
