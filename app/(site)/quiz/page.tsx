@@ -1,69 +1,25 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import { getQuiz, getQuizSlugs } from '@/lib/quiz/content'
-import { allComboSlugs, parseComboSlug, shortName, tieHeading } from '@/lib/quiz/scoring'
-import { QuizResult } from '@/components/quiz/quiz-result'
+import Link from 'next/link'
+import { getAllQuizzes } from '@/lib/quiz/content'
+import { PageHero } from '@/components/page-hero'
+import { Reveal } from '@/components/reveal'
+import { ctaVariants } from '@/components/ui/cta'
 import { BreadcrumbSchema } from '@/components/seo-schema'
-import { siteConfig } from '@/lib/site-config'
+import { cn } from '@/lib/utils'
 
-export const dynamicParams = false
-
-/** Every quiz × every possible result (4 single results + 11 ties = 15 each). */
-export function generateStaticParams() {
-  return getQuizSlugs().flatMap((slug) => {
-    const quiz = getQuiz(slug)
-    if (!quiz) return []
-    return allComboSlugs(quiz.types.map((t) => t.slug)).map((result) => ({ quiz: slug, result }))
-  })
-}
-
-type Params = { quiz: string; result: string }
-
-function resolve(slug: string, segment: string) {
-  const quiz = getQuiz(slug)
-  if (!quiz) return null
-  const typeSlugs = parseComboSlug(segment, quiz.types.map((t) => t.slug))
-  if (!typeSlugs) return null
-  return { quiz, typeSlugs }
-}
-
-export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const { quiz: slug, result: segment } = await params
-  const found = resolve(slug, segment)
-  if (!found) return {}
-  const { quiz, typeSlugs } = found
-  const results = typeSlugs.map((t) => quiz.copy.results[t])
-  const heading =
-    results.length === 1
-      ? results[0].name
-      : tieHeading(results.map(shortName), quiz.ui as { tieTwo: string; tieMany: string })
-  const description = results.length === 1 ? results[0].summary : quiz.copy.description
-  const path = `/quiz/${slug}/${segment}`
-  const image = `${siteConfig.url}${path}/image?format=og`
-
+export function generateMetadata(): Metadata {
+  const ui = getAllQuizzes()[0]?.ui
   return {
-    title: `${heading} | ${quiz.copy.shortTitle}`,
-    description,
-    alternates: { canonical: path },
-    openGraph: {
-      title: heading,
-      description,
-      url: path,
-      images: [{ url: image, width: 1200, height: 630, alt: heading }],
-    },
-    twitter: { card: 'summary_large_image', title: heading, description, images: [image] },
+    title: 'Quizzes',
+    description: ui?.quizzesIntro,
+    alternates: { canonical: '/quiz' },
   }
 }
 
-/**
- * Shareable result page. It only knows the result, never anyone's answers,
- * so it never shows the check-in support message.
- */
-export default async function QuizResultPage({ params }: { params: Promise<Params> }) {
-  const { quiz: slug, result: segment } = await params
-  const found = resolve(slug, segment)
-  if (!found) notFound()
-  const { quiz, typeSlugs } = found
+/** Lists every quiz. Wording comes from /content/quizzes. */
+export default function QuizzesPage() {
+  const quizzes = getAllQuizzes()
+  const ui = quizzes[0]?.ui
 
   return (
     <>
@@ -71,13 +27,39 @@ export default async function QuizResultPage({ params }: { params: Promise<Param
         items={[
           { name: 'Home', url: '/' },
           { name: 'Quizzes', url: '/quiz' },
-          { name: quiz.copy.shortTitle, url: `/quiz/${slug}` },
-          { name: 'Result', url: `/quiz/${slug}/${segment}` },
         ]}
       />
-      <section className="px-4 py-10 sm:px-8 md:py-16">
-        <div className="mx-auto max-w-2xl">
-          <QuizResult quiz={quiz} typeSlugs={typeSlugs} mode="shared" />
+      <PageHero
+        eyebrow="Quizzes"
+        title={ui?.quizzesTitle ?? 'Quizzes'}
+        description={ui?.quizzesIntro}
+        breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Quizzes' }]}
+      />
+
+      <section className="px-5 py-16 sm:px-8 md:py-24">
+        <div className="mx-auto max-w-5xl">
+          <div className="grid gap-5 md:grid-cols-2">
+            {quizzes.map((quiz, i) => (
+              <Reveal key={quiz.slug} delay={i * 60} className="h-full">
+                <article className="flex h-full flex-col items-start gap-4 rounded-3xl border border-border bg-card p-6 sm:p-8">
+                  <h2 className="text-balance text-2xl leading-snug text-navy">{quiz.copy.title}</h2>
+                  <p className="text-pretty leading-relaxed text-muted-foreground">{quiz.copy.description}</p>
+                  <Link
+                    href={`/quiz/${quiz.slug}`}
+                    aria-label={`${quiz.ui.takeThis}: ${quiz.copy.title}`}
+                    className={cn(ctaVariants({ variant: 'primary', size: 'md' }), 'mt-auto')}
+                  >
+                    {quiz.ui.takeThis}
+                  </Link>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+          {ui && (
+            <p className="mt-10 text-pretty text-center text-sm leading-relaxed text-muted-foreground">
+              {ui.disclaimer}
+            </p>
+          )}
         </div>
       </section>
     </>

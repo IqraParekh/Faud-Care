@@ -1,50 +1,41 @@
 import type { Metadata } from 'next'
-import { getPublishedCounsellors } from '@/lib/content/counsellors'
-import { PageHero } from '@/components/page-hero'
-import { Reveal } from '@/components/reveal'
-import { CounsellorList } from '@/components/counsellor-list'
-import { getPageContent } from '@/lib/content/page-content'
-import { EmptyState } from '@/components/empty-state'
+import { siteConfig } from '@/lib/site-config'
+import { Hero } from '@/components/home/hero'
+import { Intro } from '@/components/home/intro'
+import { ServicesSection } from '@/components/home/services-section'
+import { ApproachSection } from '@/components/home/approach-section'
+import { WhySection } from '@/components/home/why-section'
+import { CounsellorsSection } from '@/components/home/counsellors-section'
+import { SupportTeaser } from '@/components/home/support-teaser'
+import { EventsTeaser } from '@/components/home/events-teaser'
+import { FaqsPreview } from '@/components/home/faqs-preview'
+import { TestimonialsSection } from '@/components/testimonials-section'
 import { CtaSection } from '@/components/cta-section'
-import { BreadcrumbSchema } from '@/components/seo-schema'
+import { WebsiteSchema } from '@/components/seo-schema'
 
 export const metadata: Metadata = {
-  title: 'Counsellors',
-  description:
-    'Meet the FUAD counselling team. Get to know each counsellor before you reach out.',
-  alternates: { canonical: '/counsellors' },
+  // `absolute` so the home page is "FUAD — <tagline>" without the "%s — FUAD" template.
+  title: { absolute: `${siteConfig.name} — Online counselling with a spiritual foundation` },
+  description: siteConfig.description,
+  alternates: { canonical: '/' },
 }
 
-export default async function CounsellorsPage() {
-  const [counsellors, c] = await Promise.all([getPublishedCounsellors(), getPageContent()])
-
+export default function HomePage() {
   return (
     <>
-      <BreadcrumbSchema
-        items={[
-          { name: 'Home', url: '/' },
-          { name: 'Counsellors', url: '/counsellors' },
-        ]}
-      />
-      <PageHero
-        eyebrow={c.text('counsellors.eyebrow')}
-        title={c.text('counsellors.title')}
-        description={c.text('counsellors.description')}
-        breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Counsellors' }]}
-      />
-
-      <section className="px-5 py-16 sm:px-8 md:py-24">
-        <div className="mx-auto max-w-5xl">
-          {counsellors.length > 0 ? (
-            <Reveal>
-              <CounsellorList counsellors={counsellors} />
-            </Reveal>
-          ) : (
-            <EmptyState message="Our counsellor profiles are being updated. Please contact FUAD to learn more." />
-          )}
-        </div>
-      </section>
-
+      <WebsiteSchema />
+      <Hero />
+      <Intro />
+      <ServicesSection />
+      <SupportTeaser />
+      <ApproachSection />
+      <WhySection />
+      <EventsTeaser />
+      <CounsellorsSection />
+      {/* Testimonials take the place a pricing section would have had.
+          Renders nothing until a real testimonial is published from /admin. */}
+      <TestimonialsSection />
+      <FaqsPreview />
       <CtaSection />
     </>
   )
