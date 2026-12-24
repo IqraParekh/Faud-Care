@@ -6,7 +6,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
  */
 export async function moveRow(
   supabase: SupabaseClient,
-  table: 'support_packages' | 'event_categories',
+  table: 'support_packages' | 'event_categories' | 'quizzes',
   id: string,
   direction: 'up' | 'down',
 ): Promise<string | null> {

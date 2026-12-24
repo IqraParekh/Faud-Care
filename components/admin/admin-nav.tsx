@@ -8,6 +8,7 @@ import {
   FileText,
   HeartHandshake,
   LayoutDashboard,
+  ListChecks,
   MessageCircle,
   Quote,
   Settings,
@@ -29,6 +30,7 @@ const groups = [
       { href: '/admin/counsellors', label: 'Counsellors', icon: Users },
       { href: '/admin/testimonials', label: 'Testimonials', icon: Quote },
       { href: '/admin/faqs', label: 'FAQs', icon: CircleHelp },
+      { href: '/admin/quizzes', label: 'Quizzes', icon: ListChecks },
     ],
   },
   {

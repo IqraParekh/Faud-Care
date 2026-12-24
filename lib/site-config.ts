@@ -76,6 +76,7 @@ export const mainNav = [
   { label: 'Services', href: '/services' },
   { label: 'Support', href: '/support' },
   { label: 'Events', href: '/events' },
+  { label: 'Quizzes', href: '/quiz' },
   { label: 'Counsellors', href: '/counsellors' },
   { label: 'Testimonials', href: '/testimonials' },
   { label: 'FAQs', href: '/faqs' },

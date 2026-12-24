@@ -20,7 +20,7 @@
       "bookSession": "Book a session",
       "exploreWorkshops": "Explore workshops",
       "retake": "Retake quiz",
-      "takeOther": "Take the other quiz",
+      "takeOther": "Take another quiz",
       "takeThis": "Take this quiz",
       "sharedIntro": "Someone shared this result with you. Curious what yours would be?",
       "shareHeading": "Share your result",
@@ -39,7 +39,7 @@
       "privacyLink": "Privacy policy",
       "allQuizzes": "All quizzes",
       "quizzesTitle": "Fuad quizzes",
-      "quizzesIntro": "Two short quizzes to help you reflect. No login, no email needed, about 2 minutes each."
+      "quizzesIntro": "Short quizzes to help you reflect. No login, no email needed, about 2 minutes each."
     }
   }
 }

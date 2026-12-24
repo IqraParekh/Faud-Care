@@ -4,17 +4,15 @@ import { getQuiz, getQuizSlugs } from '@/lib/quiz/content'
 import { QuizRunner } from '@/components/quiz/quiz-runner'
 import { BreadcrumbSchema } from '@/components/seo-schema'
 
-export const dynamicParams = false
-
-export function generateStaticParams() {
-  return getQuizSlugs().map((quiz) => ({ quiz }))
+export async function generateStaticParams() {
+  return (await getQuizSlugs()).map((quiz) => ({ quiz }))
 }
 
 type Params = { quiz: string }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { quiz: slug } = await params
-  const quiz = getQuiz(slug)
+  const quiz = await getQuiz(slug)
   if (!quiz) return {}
   const path = `/quiz/${slug}`
 
@@ -29,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 /** The quiz itself. Answers stay in the browser (see QuizRunner). */
 export default async function QuizPage({ params }: { params: Promise<Params> }) {
   const { quiz: slug } = await params
-  const quiz = getQuiz(slug)
+  const quiz = await getQuiz(slug)
   if (!quiz) notFound()
 
   return (

@@ -51,19 +51,22 @@ Google Form setup checklist:
 
 ## Quizzes (/quiz)
 
-Two no-login quizzes: `/quiz/coping` and `/quiz/relationships`. Every result has its own
+No-login quizzes, starting with `/quiz/coping` and `/quiz/relationships`. Every result has its own
 shareable URL (for example `/quiz/coping/fixer`, or a tie such as `/quiz/coping/fixer-and-connector`)
 plus auto-generated share images at `/quiz/<quiz>/<result>/image?format=post|story|og`.
 
-**Editing wording (no code):** everything lives in `content/quizzes/`.
-- `coping.json`, `relationships.json`: questions, options, results, check-in question and support
-  message, closing line. Each option's hidden letter (A–D) decides the result; letters are never shown.
-- `ui.json`: button labels, the disclaimer, tie headings, email-signup text.
+**Setup:** run `supabase/updates-quizzes.sql` once in the Supabase SQL Editor. It creates the `quizzes`
+table and copies in the two starting quizzes. Until then the site shows the copies in `content/quizzes/`.
+
+**Editing quizzes:** Admin → Quizzes. Add, edit, reorder, publish/unpublish and delete quizzes there.
+Each quiz has four results, and each question has four answers, one counting towards each result.
+Renaming a result keeps its link, so results people already shared keep working.
+
+**Still edited in code**, in `content/quizzes/`:
+- `ui.json`: button labels, the disclaimer, tie headings, email-signup text (shared by all quizzes).
 - `settings.json`: `showReflections` (true/false) switches the faith reflection line on every
   result; `emailSignup` (true/false) shows or hides the optional email box.
-- Urdu later: copy the `"en"` block inside `translations` to `"ur"` and translate it (do the same in `ui.json`).
-- Helplines: fill `checkIn.support.helpline` in each quiz file. It shows inside the support message
-  only when it is not empty.
+- `coping.json`, `relationships.json`: only the fallback copies, used when the database can't be read.
 
 **Privacy:** answers and the check-in answer exist only in the browser tab's memory. They are not
 stored, sent, put in the URL or passed to analytics. The only thing saved is an optional email

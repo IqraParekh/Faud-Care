@@ -30,14 +30,22 @@ export type QuizCopy = {
   results: Record<string, QuizResult>
 }
 
+/** What is stored for one quiz: a row's `content` column, or a fallback JSON file. */
+export type QuizContent = {
+  types: { letter: Letter; slug: string }[]
+  /** Indexes of check-in answers that should show the support message. */
+  checkInSupportOnAnswers: number[]
+  translations: Record<string, QuizCopy>
+}
+
 export type QuizUi = Record<string, string>
 
 /** Everything the client components need for one quiz, already in one language. */
 export type ResolvedQuiz = {
   slug: string
   locale: string
-  otherSlug: string
-  otherTitle: string
+  /** The next published quiz, or null when this is the only one. */
+  otherSlug: string | null
   types: { letter: Letter; slug: string }[]
   /** Indexes of check-in answers that should show the support message. */
   supportOnAnswers: number[]

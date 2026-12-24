@@ -183,13 +183,15 @@ export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetak
             {ui.takeThis}
           </Link>
         )}
-        <Link
-          href={`/quiz/${quiz.otherSlug}`}
-          onClick={click('take_other')}
-          className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}
-        >
-          {ui.takeOther}
-        </Link>
+        {quiz.otherSlug && (
+          <Link
+            href={`/quiz/${quiz.otherSlug}`}
+            onClick={click('take_other')}
+            className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}
+          >
+            {ui.takeOther}
+          </Link>
+        )}
       </div>
 
       <section aria-labelledby="quiz-share-heading" className="rounded-3xl border border-border bg-card p-6 sm:p-8">

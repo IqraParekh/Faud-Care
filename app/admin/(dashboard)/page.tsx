@@ -10,6 +10,7 @@ const sections = [
   { href: '/admin/counsellors', label: 'Counsellors', table: 'counsellors', blurb: 'Names, specialisation and profile details.' },
   { href: '/admin/testimonials', label: 'Testimonials', table: 'testimonials', blurb: 'Published testimonials.' },
   { href: '/admin/faqs', label: 'FAQs', table: 'faqs', blurb: 'Questions shown on the site.' },
+  { href: '/admin/quizzes', label: 'Quizzes', table: 'quizzes', blurb: 'Quiz questions, results and check-in wording.' },
   { href: '/admin/settings', label: 'Settings', table: null, blurb: 'WhatsApp number, email, social links, site name.' },
 ] as const
 
@@ -52,7 +53,7 @@ export default async function AdminDashboardPage() {
               </div>
               <span className="text-sm text-muted-foreground">{s.blurb}</span>
               {s.table && supabase && count === null && (
-                <span className="text-xs text-destructive">Table not found — run updates-fuad-changes.sql</span>
+                <span className="text-xs text-destructive">Table not found — run {s.table === 'quizzes' ? 'updates-quizzes.sql' : 'updates-fuad-changes.sql'}</span>
               )}
             </Link>
           )

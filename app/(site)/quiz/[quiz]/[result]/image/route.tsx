@@ -41,7 +41,7 @@ export async function GET(req: Request, { params }: { params: Promise<Params> })
   const format: FormatKey = formatParam in FORMATS ? (formatParam as FormatKey) : 'post'
   const f = FORMATS[format]
 
-  const quiz = getQuiz(slug)
+  const quiz = await getQuiz(slug)
   const typeSlugs = quiz ? parseComboSlug(segment, quiz.types.map((t) => t.slug)) : null
   if (!quiz || !typeSlugs) return new Response('Not found', { status: 404 })
 

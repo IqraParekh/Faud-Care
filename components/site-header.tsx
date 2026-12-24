@@ -45,7 +45,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-6 px-5 py-4 sm:px-8">
         <LogoLink height={20} priority />
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 xl:gap-8 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 xl:gap-8 lg:flex">
           {mainNav.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(item.href + '/')

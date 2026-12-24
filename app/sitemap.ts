@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { siteConfig } from '@/lib/site-config'
 import { getPublishedServiceSlugs } from '@/lib/content/services'
 import { getPublishedCounsellorSlugs } from '@/lib/content/counsellors'
+import { getQuizSlugs } from '@/lib/quiz/content'
 
 // Regenerated at most once an hour, so services/counsellors added from /admin
 // appear in the sitemap without a redeploy.
@@ -18,8 +19,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/events`, changeFrequency: 'weekly', priority: 0.8 },
     { url: `${base}/counsellors`, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${base}/quiz`, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${base}/quiz/coping`, changeFrequency: 'monthly', priority: 0.6 },
-    { url: `${base}/quiz/relationships`, changeFrequency: 'monthly', priority: 0.6 },
     { url: `${base}/about`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${base}/faqs`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${base}/testimonials`, changeFrequency: 'monthly', priority: 0.6 },
@@ -27,9 +26,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/privacy`, changeFrequency: 'yearly', priority: 0.3 },
   ].map((p) => ({ ...p, lastModified: now })) as MetadataRoute.Sitemap
 
-  const [serviceSlugs, counsellorSlugs] = await Promise.all([
+  const [serviceSlugs, counsellorSlugs, quizSlugs] = await Promise.all([
     getPublishedServiceSlugs(),
     getPublishedCounsellorSlugs(),
+    getQuizSlugs(),
   ])
 
   const servicePages: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({
@@ -46,5 +46,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }))
 
-  return [...staticPages, ...servicePages, ...counsellorPages]
+  const quizPages: MetadataRoute.Sitemap = quizSlugs.map((slug) => ({
+    url: `${base}/quiz/${slug}`,
+    lastModified: now,
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  }))
+
+  return [...staticPages, ...servicePages, ...counsellorPages, ...quizPages]
 }

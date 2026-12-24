@@ -1,26 +1,23 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import { getQuiz, getQuizSlugs } from '@/lib/quiz/content'
+import { getAllQuizzes, getQuiz } from '@/lib/quiz/content'
 import { allComboSlugs, parseComboSlug, shortName, tieHeading } from '@/lib/quiz/scoring'
 import { QuizResult } from '@/components/quiz/quiz-result'
 import { BreadcrumbSchema } from '@/components/seo-schema'
 import { siteConfig } from '@/lib/site-config'
 
-export const dynamicParams = false
-
 /** Every quiz × every possible result (4 single results + 11 ties = 15 each). */
-export function generateStaticParams() {
-  return getQuizSlugs().flatMap((slug) => {
-    const quiz = getQuiz(slug)
-    if (!quiz) return []
-    return allComboSlugs(quiz.types.map((t) => t.slug)).map((result) => ({ quiz: slug, result }))
-  })
+export async function generateStaticParams() {
+  const quizzes = await getAllQuizzes()
+  return quizzes.flatMap((quiz) =>
+    allComboSlugs(quiz.types.map((t) => t.slug)).map((result) => ({ quiz: quiz.slug, result })),
+  )
 }
 
 type Params = { quiz: string; result: string }
 
-function resolve(slug: string, segment: string) {
-  const quiz = getQuiz(slug)
+async function resolve(slug: string, segment: string) {
+  const quiz = await getQuiz(slug)
   if (!quiz) return null
   const typeSlugs = parseComboSlug(segment, quiz.types.map((t) => t.slug))
   if (!typeSlugs) return null
@@ -29,7 +26,7 @@ function resolve(slug: string, segment: string) {
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { quiz: slug, result: segment } = await params
-  const found = resolve(slug, segment)
+  const found = await resolve(slug, segment)
   if (!found) return {}
   const { quiz, typeSlugs } = found
   const results = typeSlugs.map((t) => quiz.copy.results[t])
@@ -61,7 +58,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
  */
 export default async function QuizResultPage({ params }: { params: Promise<Params> }) {
   const { quiz: slug, result: segment } = await params
-  const found = resolve(slug, segment)
+  const found = await resolve(slug, segment)
   if (!found) notFound()
   const { quiz, typeSlugs } = found
 
