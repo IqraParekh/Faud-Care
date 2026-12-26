@@ -3,6 +3,7 @@ import './globals.css'
 import { Montserrat } from 'next/font/google'
 import { siteConfig } from '@/lib/site-config'
 import { PageLoader } from '@/components/page-loader'
+import { MetaPixel } from '@/components/meta-pixel'
 import { OrganizationSchema } from '@/components/seo-schema'
 
 
@@ -88,6 +89,7 @@ export default function RootLayout({
       >
         <OrganizationSchema />
         <PageLoader />
+        <MetaPixel />
         {children}
       </body>
     </html>

@@ -3,6 +3,7 @@ import { SiteSettingsProvider } from '@/components/site-settings-context'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { FloatingWhatsApp } from '@/components/floating-whatsapp'
+import { WebinarPopup } from '@/components/webinar-popup'
 
 // Public pages are static + revalidated hourly (and on every admin edit via revalidatePath).
 export const revalidate = 3600
@@ -26,6 +27,7 @@ export default async function SiteLayout({
       <main id="main">{children}</main>
       <SiteFooter />
       <FloatingWhatsApp />
+      <WebinarPopup />
     </SiteSettingsProvider>
   )
 }
