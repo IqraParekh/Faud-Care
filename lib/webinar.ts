@@ -1,7 +1,7 @@
 /** The webinar promoted in the site-wide popup (components/webinar-popup.tsx). */
 export const webinar = {
   /** Poster in /public. The popup stays hidden until this file exists. */
-  posterSrc: '/webinar-navigating-disagreement.png',
+  posterSrc: '/webinar-navigating-disagreement.jpg',
   posterAlt: 'FUAD free webinar — Navigating Disagreement with Muhammad Adeel Hanif',
   /** This event's own registration page (Admin → Events → Navigating Disagreement). */
   registrationPath: '/events/c821c386-83c1-46db-963c-c2a424886ba5/register',
