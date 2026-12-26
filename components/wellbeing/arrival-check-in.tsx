@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -15,20 +15,27 @@ import { arrivals } from '@/lib/wellbeing/content'
  */
 export function ArrivalCheckIn() {
   const [selected, setSelected] = useState<string | null>(null)
+  const responseRef = useRef<HTMLDivElement>(null)
+
+  // On a small screen the reflection may open below the fold: bring it into view.
+  useEffect(() => {
+    if (selected) responseRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+  }, [selected])
+
   const arrival = arrivals.find((a) => a.id === selected)
 
   return (
     <div>
-      <ChoiceChips label="How are you arriving today?" options={arrivals} selected={selected} onSelect={setSelected} />
+      <ChoiceChips label="How are you arriving today?" options={arrivals} selected={selected} onSelect={setSelected} mobile="grid" />
 
-      <div aria-live="polite">
+      <div ref={responseRef} aria-live="polite" className="scroll-mb-6">
         {arrival ? (
           <div key={arrival.id} className="fuad-rise mx-auto mt-10 flex max-w-xl flex-col items-center gap-4 text-center">
             <p className="text-sm text-muted-foreground">You chose {arrival.label}.</p>
             <p className="text-balance font-heading text-xl leading-relaxed text-navy sm:text-2xl">{arrival.reflection}</p>
-            <div className="mt-3 flex flex-col items-center gap-2 sm:flex-row sm:gap-3">
+            <div className="mt-3 flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
               <OneMinutePause className="whitespace-nowrap" />
-              <Link href={arrival.explore.href} className={cn(ctaVariants({ variant: 'ghost', size: 'md' }), 'whitespace-nowrap px-4')}>
+              <Link href={arrival.explore.href} className={cn(ctaVariants({ variant: 'ghost', size: 'md' }), 'max-sm:px-0 max-sm:text-sm sm:whitespace-nowrap sm:px-4')}>
                 {arrival.explore.label}
                 <ArrowRight className="size-4 transition-transform duration-500 group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
@@ -46,7 +53,7 @@ export function ArrivalCheckIn() {
         ) : null}
       </div>
 
-      <p className="mt-8 text-center text-xs text-muted-foreground">Just for you. Your choice isn’t saved or shared.</p>
+      <p className="mt-8 text-center text-sm text-muted-foreground">Just for you. Your choice isn’t saved or shared.</p>
     </div>
   )
 }

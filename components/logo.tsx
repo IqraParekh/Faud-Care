@@ -72,7 +72,7 @@ export function LogoLink({
     <Link
       href="/"
       aria-label="FUAD — home"
-      className={cn('inline-flex items-center', className)}
+      className={cn('-my-3 inline-flex min-h-11 items-center', className)}
     >
       <LogoMark height={height} tone={tone} priority={priority} />
     </Link>

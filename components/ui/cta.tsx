@@ -24,8 +24,8 @@ export const ctaVariants = cva(
         ghost: 'text-navy hover:text-sage',
       },
       size: {
-        sm: 'h-10 px-5 text-sm',
-        md: 'h-12 px-7 text-sm',
+        sm: 'h-11 px-5 text-sm',
+        md: 'h-12 px-6 text-[15px] sm:px-7 sm:text-sm',
         lg: 'h-14 px-9 text-base',
       },
     },

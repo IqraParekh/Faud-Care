@@ -23,14 +23,14 @@ export function PageHero({
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className="mb-6 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground"
+            className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground"
           >
             {breadcrumbs.map((crumb, i) => (
               <span key={crumb.name} className="inline-flex items-center gap-1.5">
                 {crumb.href ? (
                   <Link
                     href={crumb.href}
-                    className="transition-colors hover:text-navy"
+                    className="-my-3 inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-navy"
                   >
                     {crumb.name}
                   </Link>
@@ -46,7 +46,7 @@ export function PageHero({
         )}
         <Reveal className="flex max-w-3xl flex-col gap-5">
           {eyebrow && (
-            <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-sage">
+            <span className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.22em] text-sage">
               <span className="h-px w-6 bg-sage/60" aria-hidden="true" />
               {eyebrow}
             </span>

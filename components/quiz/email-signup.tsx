@@ -66,8 +66,8 @@ export function EmailSignup({ ui, source }: { ui: QuizUi; source: string }) {
         </p>
       )}
 
-      <p className="mt-4 text-xs text-muted-foreground">
-        <Link href="/privacy" className="underline underline-offset-2 hover:text-navy">
+      <p className="mt-4 text-sm text-muted-foreground">
+        <Link href="/privacy" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-navy">
           {ui.privacyLink}
         </Link>
       </p>

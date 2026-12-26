@@ -24,13 +24,13 @@ export function PageLoader() {
 
     setMounted(true)
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const holdFor = reduce ? 150 : 650
+    const holdFor = reduce ? 100 : 300
 
     const hideTimer = window.setTimeout(() => setHidden(true), holdFor)
     const removeTimer = window.setTimeout(() => {
       setRemove(true)
       sessionStorage.setItem('fuad_loaded', '1')
-    }, holdFor + 500)
+    }, holdFor + 350)
 
     return () => {
       window.clearTimeout(hideTimer)
@@ -43,7 +43,7 @@ export function PageLoader() {
   return (
     <div
       aria-hidden="true"
-      className="fuad-loader fixed inset-0 z-[100] flex items-center justify-center bg-ivory transition-opacity duration-500 ease-out"
+      className="fuad-loader fixed inset-0 z-[100] flex items-center justify-center bg-ivory transition-opacity duration-300 ease-out"
       style={{ opacity: hidden ? 0 : 1, pointerEvents: hidden ? 'none' : 'auto' }}
     >
       <div

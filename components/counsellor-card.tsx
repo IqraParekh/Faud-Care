@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { SiteImage } from '@/components/site-image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { Counsellor } from '@/lib/content/counsellors'
@@ -13,7 +13,7 @@ export function CounsellorCard({ counsellor }: { counsellor: Counsellor }) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-sage/50 hover:shadow-[0_18px_40px_-24px_rgba(35,55,79,0.35)]"
     >
       <div className="relative aspect-4/5 overflow-hidden bg-mist">
-        <Image
+        <SiteImage
           src={counsellor.photo || '/placeholder.svg'}
           alt={`${counsellor.name} — counsellor at FUAD`}
           fill
@@ -25,7 +25,7 @@ export function CounsellorCard({ counsellor }: { counsellor: Counsellor }) {
         <div className="flex flex-col gap-1">
           <h3 className="text-lg text-navy">{counsellor.name}</h3>
           {showTitle && (
-            <p className="text-xs font-medium uppercase tracking-[0.14em] text-sage">
+            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage">
               {counsellor.title}
             </p>
           )}

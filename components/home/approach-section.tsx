@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { SiteImage } from '@/components/site-image'
 import { Check } from 'lucide-react'
 import { getPageContent } from '@/lib/content/page-content'
 import { Reveal } from '@/components/reveal'
@@ -15,7 +15,7 @@ export async function ApproachSection() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
         <Reveal className="relative order-last lg:order-first">
           <div className="relative aspect-4/3 overflow-hidden rounded-[2rem] border border-border shadow-[0_30px_70px_-45px_rgba(35,55,79,0.5)]">
-            <Image
+            <SiteImage
               src={c.text('home.approach_image') || '/approach.png'}
               alt="A soft green branch casting a gentle shadow on an ivory wall"
               fill
@@ -28,7 +28,7 @@ export async function ApproachSection() {
         <div className="flex flex-col gap-6">
           <Reveal
             as="span"
-            className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-sage"
+            className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.22em] text-sage"
           >
             <span className="h-px w-6 bg-sage/60" aria-hidden="true" />
             {eyebrow}

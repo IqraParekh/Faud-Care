@@ -79,6 +79,13 @@
   html {
     scroll-behavior: smooth;
   }
+  /* No delay or accidental zoom when tapping twice. */
+  a,
+  button,
+  label,
+  input {
+    touch-action: manipulation;
+  }
   body {
     @apply bg-background text-foreground font-sans antialiased;
     font-feature-settings: 'liga' 1, 'kern' 1;
@@ -128,15 +135,22 @@ html:not([data-hydrated]) .fuad-loader { animation: fuadHide 0.01s linear 2.5s f
 @keyframes fuadRise { from { opacity: 0; transform: translateY(10px); } }
 .fuad-rise { animation: fuadRise 0.8s ease-out both; }
 
+@keyframes fuadFade { from { opacity: 0; } }
+.fuad-fade { animation: fuadFade 0.4s ease-out; }
+
 @keyframes fuadCardTurn { from { opacity: 0; transform: rotateY(-75deg); } }
 .fuad-card-turn { animation: fuadCardTurn 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
 
+/* How far a pebble falls: matches the height of the water on phones and larger screens. */
+.fuad-water { --fall: 190px; }
+@media (min-width: 40rem) { .fuad-water { --fall: 270px; } }
+
 /* Falls through the air, slows at the water, then drifts down to rest. */
 @keyframes fuadPebble {
-  0% { opacity: 0; transform: translate(-50%, -270px); animation-timing-function: ease-in; }
+  0% { opacity: 0; transform: translate(-50%, calc(var(--fall) * -1)); animation-timing-function: ease-in; }
   8% { opacity: 1; }
-  30% { transform: translate(-50%, -170px); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
-  65% { transform: translate(calc(-50% + 7px), -60px) rotate(7deg); }
+  30% { transform: translate(-50%, calc(var(--fall) * -0.63)); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  65% { transform: translate(calc(-50% + 7px), calc(var(--fall) * -0.22)) rotate(7deg); }
   100% { transform: translate(-50%, 0); }
 }
 .fuad-pebble { transform: translate(-50%, 0); animation: fuadPebble 2.6s both; }

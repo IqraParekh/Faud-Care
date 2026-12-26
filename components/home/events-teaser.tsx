@@ -41,7 +41,7 @@ export async function EventsTeaser() {
                 className="flex h-full flex-col gap-3 rounded-2xl border border-border bg-card p-6 transition-colors hover:border-sage/50"
               >
                 {e.categoryName && (
-                  <span className="w-fit rounded-full bg-sage/15 px-3 py-1 text-xs font-medium text-sage">
+                  <span className="w-fit rounded-full bg-sage/15 px-3 py-1 text-sm font-medium text-sage">
                     {e.categoryName}
                   </span>
                 )}

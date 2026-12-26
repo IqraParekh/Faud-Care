@@ -29,11 +29,15 @@ type Props = {
 
 export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetake, related }: Props) {
   const { ui, copy } = quiz
+  const topRef = useRef<HTMLDivElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const [copied, setCopied] = useState(false)
 
   useEffect(() => {
-    if (mode === 'fresh') headingRef.current?.focus()
+    if (mode !== 'fresh') return
+    headingRef.current?.focus({ preventScroll: true })
+    // Start at the very top, so a support message is never scrolled past.
+    topRef.current?.scrollIntoView({ block: 'start' })
   }, [mode])
 
   const results = typeSlugs.map((s) => copy.results[s]).filter(Boolean)
@@ -63,7 +67,7 @@ export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetak
   const click = (button: string) => () => track('quiz_click', { quiz: quiz.slug, button })
 
   return (
-    <div className="flex flex-col gap-8">
+    <div ref={topRef} className="flex scroll-mt-24 flex-col gap-8">
       {showSupport && (
         <section
           aria-label="Support"
@@ -92,7 +96,7 @@ export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetak
         <header className="relative -mx-6 -mt-6 flex flex-col gap-3 overflow-hidden bg-navy px-6 pb-9 pt-10 sm:-mx-9 sm:-mt-9 sm:px-9 sm:pb-11 sm:pt-12">
           <span aria-hidden="true" className="absolute -right-14 -top-16 size-52 rounded-full border border-ivory/10" />
           <span aria-hidden="true" className="absolute -right-4 -top-6 size-32 rounded-full bg-sage/25" />
-          <span className="relative flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-mist">
+          <span className="relative flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.22em] text-mist">
             <span className="h-px w-6 bg-mist/60" aria-hidden="true" />
             {ui.resultEyebrow} · {copy.shortTitle}
           </span>

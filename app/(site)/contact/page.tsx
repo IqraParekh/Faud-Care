@@ -40,13 +40,13 @@ export default async function ContactPage() {
           <dl className="flex flex-col divide-y divide-border rounded-2xl border border-border bg-card px-6">
             {settings.contact.email && (
               <div className="flex flex-col gap-1 py-4">
-                <dt className="text-xs font-medium uppercase tracking-[0.14em] text-sage">
+                <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage">
                   Email
                 </dt>
                 <dd>
                   <a
                     href={`mailto:${settings.contact.email}`}
-                    className="text-navy hover:underline"
+                    className="inline-flex min-h-11 items-center text-navy hover:underline"
                   >
                     {settings.contact.email}
                   </a>
@@ -55,7 +55,7 @@ export default async function ContactPage() {
             )}
             {settings.whatsapp.displayNumber && (
               <div className="flex flex-col gap-1 py-4">
-                <dt className="text-xs font-medium uppercase tracking-[0.14em] text-sage">
+                <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage">
                   WhatsApp
                 </dt>
                 <dd className="text-navy">{settings.whatsapp.displayNumber}</dd>
@@ -63,7 +63,7 @@ export default async function ContactPage() {
             )}
             {settings.contact.location && (
               <div className="flex flex-col gap-1 py-4">
-                <dt className="text-xs font-medium uppercase tracking-[0.14em] text-sage">
+                <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage">
                   Location
                 </dt>
                 <dd className="text-navy">{settings.contact.location}</dd>
@@ -71,7 +71,7 @@ export default async function ContactPage() {
             )}
             {settings.contact.hours && (
               <div className="flex flex-col gap-1 py-4">
-                <dt className="text-xs font-medium uppercase tracking-[0.14em] text-sage">
+                <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage">
                   Hours
                 </dt>
                 <dd className="text-navy">{settings.contact.hours}</dd>

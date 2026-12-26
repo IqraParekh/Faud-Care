@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import { SiteImage } from '@/components/site-image'
 import { Globe, Lock, Sparkles } from 'lucide-react'
 import { getPageContent } from '@/lib/content/page-content'
 import { PageHero } from '@/components/page-hero'
@@ -48,7 +48,7 @@ export default async function AboutPage() {
         <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <div className="relative aspect-4/3 overflow-hidden rounded-[2rem] border border-border shadow-[0_30px_70px_-45px_rgba(35,55,79,0.5)]">
-              <Image
+              <SiteImage
                 src={c.text('about.image') || '/about.png'}
                 alt="Two hands gently holding a warm mug of tea in soft natural light"
                 fill

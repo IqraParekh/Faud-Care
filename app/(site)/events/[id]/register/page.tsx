@@ -50,12 +50,12 @@ export default async function EventRegisterPage({ params }: { params: Promise<Pa
         <div className="mx-auto max-w-3xl">
           <Link
             href="/events"
-            className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-navy"
+            className="-mt-3 mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-navy"
           >
             <ArrowLeft className="size-4" aria-hidden="true" />
             All events
           </Link>
-          <span className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-sage">
+          <span className="mb-3 flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.22em] text-sage">
             <span className="h-px w-6 bg-sage/60" aria-hidden="true" />
             Event registration
           </span>

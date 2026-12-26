@@ -77,25 +77,25 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="inline-flex size-10 items-center justify-center rounded-full text-navy transition-colors hover:bg-navy/5 lg:hidden"
+          className="-mr-2 inline-flex size-12 items-center justify-center rounded-full text-navy transition-colors hover:bg-navy/5 lg:hidden"
         >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile menu: links sit at the bottom, within reach of a thumb */}
       <div
         id="mobile-menu"
         className={cn(
-          'fixed inset-x-0 top-18 z-40 origin-top border-b border-border bg-ivory transition-all duration-300 lg:hidden',
+          'fixed inset-x-0 top-18 z-40 h-[calc(100dvh-4.5rem)] origin-top overflow-y-auto overscroll-contain border-b border-border bg-ivory transition-all duration-300 lg:hidden',
           open
-            ? 'pointer-events-auto translate-y-0 opacity-100'
-            : 'pointer-events-none -translate-y-2 opacity-0',
+            ? 'visible pointer-events-auto translate-y-0 opacity-100'
+            : 'invisible pointer-events-none -translate-y-2 opacity-0',
         )}
       >
         <nav
           aria-label="Mobile"
-          className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-6 sm:px-8"
+          className="mx-auto flex min-h-full max-w-6xl flex-col justify-end gap-1 px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4 sm:px-8"
         >
           {mainNav.map((item) => {
             const active =
@@ -105,7 +105,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'rounded-lg px-3 py-3 text-lg font-medium transition-colors',
+                  'flex min-h-11 items-center rounded-lg px-3 py-3 text-lg font-medium transition-colors [@media(max-height:600px)]:py-1.5',
                   active
                     ? 'bg-navy/5 text-navy'
                     : 'text-navy/70 hover:bg-navy/5 hover:text-navy',

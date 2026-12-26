@@ -16,7 +16,7 @@ import { SectionHeading } from '@/components/section-heading'
 import { ServiceCard } from '@/components/service-card'
 import { CounsellorCard } from '@/components/counsellor-card'
 import { FaqAccordion } from '@/components/faq-accordion'
-import Image from 'next/image'
+import { SiteImage } from '@/components/site-image'
 import { BookingButton } from '@/components/booking-button'
 import { WhatsAppButton } from '@/components/whatsapp-button'
 import { whatsappMessages } from '@/lib/whatsapp'
@@ -113,7 +113,7 @@ export default async function ServiceDetailPage({
             {service.imageUrl && (
               <Reveal>
                 <div className="relative aspect-16/9 overflow-hidden rounded-3xl border border-border">
-                  <Image
+                  <SiteImage
                     src={service.imageUrl}
                     alt={service.title}
                     fill
@@ -218,7 +218,7 @@ export default async function ServiceDetailPage({
               <SectionHeading eyebrow="Related services" title="You may also explore" />
               <Link
                 href="/services"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-navy"
+                className="inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-navy"
               >
                 All services
                 <ArrowRight className="size-4" />

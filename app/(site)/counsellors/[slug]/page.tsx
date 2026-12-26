@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
+import { SiteImage } from '@/components/site-image'
 import { notFound } from 'next/navigation'
 import {
   getCounsellor,
@@ -48,7 +48,7 @@ function listIsSet(values: string[]) {
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-1 border-b border-border py-4 last:border-0">
-      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-sage">
+      <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage">
         {label}
       </dt>
       <dd className="text-pretty leading-relaxed text-navy/80">
@@ -65,7 +65,7 @@ function DetailRow({ label, value }: { label: string; value: string }) {
 function TagRow({ label, values }: { label: string; values: string[] }) {
   return (
     <div className="flex flex-col gap-2 border-b border-border py-4 last:border-0">
-      <dt className="text-xs font-medium uppercase tracking-[0.14em] text-sage">
+      <dt className="text-[13px] font-medium uppercase tracking-[0.14em] text-sage">
         {label}
       </dt>
       <dd>
@@ -127,7 +127,7 @@ export default async function CounsellorProfilePage({
           <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
             <Reveal>
               <div className="relative aspect-4/5 overflow-hidden rounded-[1.75rem] border border-border bg-mist shadow-[0_30px_70px_-45px_rgba(35,55,79,0.5)]">
-                <Image
+                <SiteImage
                   src={counsellor.photo || '/placeholder.svg'}
                   alt={`${counsellor.name} — counsellor at FUAD`}
                   fill

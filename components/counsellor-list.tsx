@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { SiteImage } from '@/components/site-image'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import type { Counsellor } from '@/lib/content/counsellors'
@@ -20,7 +20,7 @@ function Visual({ counsellor }: { counsellor: Counsellor }) {
   return (
     <span className="relative inline-flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-secondary/60">
       {hasPhoto ? (
-        <Image src={counsellor.photo} alt="" fill sizes="48px" className="object-cover" />
+        <SiteImage src={counsellor.photo} alt="" fill sizes="48px" className="object-cover" />
       ) : (
         <LogoMark height={9} />
       )}
@@ -34,7 +34,7 @@ export function CounsellorList({ counsellors }: { counsellors: Counsellor[] }) {
     <div className="overflow-hidden rounded-2xl border border-border bg-card">
       <div
         aria-hidden="true"
-        className="hidden grid-cols-[1.1fr_1fr_1.8fr_auto] gap-6 border-b border-border bg-secondary/40 px-6 py-3 text-xs font-medium uppercase tracking-[0.16em] text-navy/60 md:grid"
+        className="hidden grid-cols-[1.1fr_1fr_1.8fr_auto] gap-6 border-b border-border bg-secondary/40 px-6 py-3 text-[13px] font-medium uppercase tracking-[0.16em] text-navy/60 md:grid"
       >
         <span>Counsellor</span>
         <span>Specialization</span>
@@ -56,7 +56,7 @@ export function CounsellorList({ counsellors }: { counsellors: Counsellor[] }) {
             <Link
               href={`/counsellors/${c.slug}`}
               aria-label={`View profile of ${c.name}`}
-              className="inline-flex w-fit items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-navy md:w-28 md:justify-end"
+              className="inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-medium text-sage transition-colors hover:text-navy md:w-28 md:justify-end"
             >
               View Profile
               <ArrowUpRight className="size-4" aria-hidden="true" />

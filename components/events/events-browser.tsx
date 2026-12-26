@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import Image from 'next/image'
+import { SiteImage } from '@/components/site-image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock, MapPin, Monitor } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -75,7 +75,7 @@ export function EventsBrowser({ events, categories, emptyMessage }: Props) {
               aria-selected={tab === id}
               onClick={() => setTab(id)}
               className={cn(
-                'rounded-full px-5 py-2 text-sm font-medium transition-colors',
+                'min-h-11 rounded-full px-5 py-2 text-sm font-medium transition-colors',
                 tab === id ? 'bg-navy text-ivory' : 'text-navy/70 hover:text-navy',
               )}
             >
@@ -93,7 +93,7 @@ export function EventsBrowser({ events, categories, emptyMessage }: Props) {
                 aria-pressed={activeCategory === c.id}
                 onClick={() => setCategoryId(c.id)}
                 className={cn(
-                  'rounded-full border px-4 py-1.5 text-sm transition-colors',
+                  'min-h-11 rounded-full border px-4 py-1.5 text-sm transition-colors',
                   activeCategory === c.id
                     ? 'border-sage bg-sage/15 text-navy'
                     : 'border-border bg-card text-navy/70 hover:border-sage/50 hover:text-navy',
@@ -143,7 +143,7 @@ function EventCard({ event }: { event: BrowserEvent }) {
             event.featured ? 'aspect-16/9 md:aspect-auto md:w-2/5' : 'aspect-16/9',
           )}
         >
-          <Image
+          <SiteImage
             src={event.imageUrl}
             alt={event.title}
             fill
@@ -155,14 +155,14 @@ function EventCard({ event }: { event: BrowserEvent }) {
       <div className="flex flex-1 flex-col gap-4 p-6 sm:p-7">
         <div className="flex flex-wrap items-center gap-2">
           {event.featured && (
-            <span className="rounded-full bg-sage px-3 py-1 text-xs font-medium text-ivory">Featured</span>
+            <span className="rounded-full bg-sage px-3 py-1 text-sm font-medium text-ivory">Featured</span>
           )}
           {event.categoryName && (
-            <span className="rounded-full bg-sage/15 px-3 py-1 text-xs font-medium text-sage">
+            <span className="rounded-full bg-sage/15 px-3 py-1 text-sm font-medium text-sage">
               {event.categoryName}
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-xs font-medium text-navy/70">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-muted px-3 py-1 text-sm font-medium text-navy/70">
             {isOnline ? <Monitor className="size-3" aria-hidden="true" /> : <MapPin className="size-3" aria-hidden="true" />}
             {isOnline ? 'Online' : 'Onsite'}
           </span>

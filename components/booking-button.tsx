@@ -63,7 +63,7 @@ export function BookingButton({
         label="Start a Conversation"
       />
       {!hideFallbackNote && (
-        <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
+        <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
           {resolution.message}
         </p>
       )}

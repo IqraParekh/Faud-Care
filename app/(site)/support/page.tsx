@@ -79,7 +79,7 @@ export default async function SupportPage() {
             )}
           </div>
           {c.text('support.disclaimer') && (
-            <p className="mx-auto mt-10 max-w-2xl text-pretty text-center text-xs leading-relaxed text-muted-foreground">
+            <p className="mx-auto mt-10 max-w-2xl text-pretty text-center text-sm leading-relaxed text-muted-foreground">
               {c.text('support.disclaimer')}
             </p>
           )}

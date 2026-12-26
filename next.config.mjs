@@ -1,8 +1,16 @@
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+const supabaseHost = supabaseUrl && URL.canParse(supabaseUrl) ? new URL(supabaseUrl).hostname : null
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Hostinger Node.js hosting has no image optimiser sidecar; keep images as-is.
+  // Phones get small WebP copies instead of full-size files (see components/site-image.tsx).
+  // If the server can't resize an image, Next.js serves the original.
   images: {
-    unoptimized: true,
+    formats: ['image/webp'],
+    minimumCacheTTL: 604800, // 7 days
+    remotePatterns: supabaseHost
+      ? [{ protocol: 'https', hostname: supabaseHost, pathname: '/storage/v1/object/public/**' }]
+      : [],
   },
   poweredByHeader: false,
   compress: true,

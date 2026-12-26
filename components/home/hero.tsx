@@ -1,4 +1,4 @@
-import Image from 'next/image'
+import { SiteImage } from '@/components/site-image'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getPageContent } from '@/lib/content/page-content'
@@ -22,7 +22,7 @@ export async function Hero() {
         <div className="flex flex-col gap-7">
           <Reveal
             as="span"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-sage"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-[13px] font-medium uppercase tracking-[0.18em] text-sage"
           >
             <span className="size-1.5 rounded-full bg-sage" aria-hidden="true" />
             {c.text('home.hero_eyebrow')}
@@ -73,7 +73,7 @@ export async function Hero() {
 
         <Reveal delay={120} className="relative">
           <div className="relative aspect-4/5 overflow-hidden rounded-[2rem] border border-border shadow-[0_30px_70px_-40px_rgba(35,55,79,0.5)] sm:aspect-4/3 lg:aspect-4/5">
-            <Image
+            <SiteImage
               src={c.text('home.hero_image') || '/hero.png'}
               alt="A calm, sunlit interior with a soft armchair and plants"
               fill

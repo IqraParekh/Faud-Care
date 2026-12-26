@@ -29,6 +29,7 @@ export function QuizRunner({ quiz, related }: { quiz: ResolvedQuiz; related: Rel
   const [resultTypes, setResultTypes] = useState<string[]>([])
 
   const headingRef = useRef<HTMLHeadingElement>(null)
+  const topRef = useRef<HTMLDivElement>(null)
   const firstRender = useRef(true)
 
   // Move focus to the new screen's heading (keyboard + screen reader friendly).
@@ -37,8 +38,8 @@ export function QuizRunner({ quiz, related }: { quiz: ResolvedQuiz; related: Rel
       firstRender.current = false
       return
     }
-    headingRef.current?.focus()
-    if (step !== 'result') headingRef.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+    headingRef.current?.focus({ preventScroll: true })
+    topRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })
   }, [step])
 
   function start() {
@@ -95,8 +96,8 @@ export function QuizRunner({ quiz, related }: { quiz: ResolvedQuiz; related: Rel
   // ---------- start ----------
   if (step === 'start') {
     return (
-      <div className="fuad-rise flex flex-col gap-6 rounded-3xl border border-border bg-card p-6 sm:p-10">
-        <span className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-sage">
+      <div ref={topRef} className="fuad-rise flex scroll-mt-24 flex-col gap-6 rounded-3xl border border-border bg-card p-6 sm:p-10">
+        <span className="flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.22em] text-sage">
           <span className="h-px w-6 bg-sage/60" aria-hidden="true" />
           Fuad
         </span>
@@ -174,7 +175,7 @@ export function QuizRunner({ quiz, related }: { quiz: ResolvedQuiz; related: Rel
   const headingId = 'quiz-question-heading'
 
   return (
-    <div className="flex flex-col gap-6">
+    <div ref={topRef} className="flex scroll-mt-24 flex-col gap-6">
       <div>
         <div className="mb-2 flex items-center justify-between text-sm text-muted-foreground">
           <span aria-live="polite">{label}</span>
@@ -226,15 +227,20 @@ export function QuizRunner({ quiz, related }: { quiz: ResolvedQuiz; related: Rel
         </fieldset>
       </div>
 
-      <div className="flex items-center justify-between gap-3">
-        <button type="button" onClick={onBack} className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}>
+      {/* On phones Back and Next stay within thumb reach, even below long answers. */}
+      <div className="flex items-center justify-between gap-3 max-sm:sticky max-sm:bottom-0 max-sm:z-10 max-sm:-mx-4 max-sm:border-t max-sm:border-border max-sm:bg-background max-sm:px-4 max-sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] max-sm:pt-3">
+        <button
+          type="button"
+          onClick={onBack}
+          className={cn(ctaVariants({ variant: 'outline', size: 'md' }), 'max-sm:flex-1')}
+        >
           {ui.back}
         </button>
         <button
           type="button"
           onClick={onNext}
           disabled={!canContinue}
-          className={cn(ctaVariants({ variant: 'primary', size: 'md' }))}
+          className={cn(ctaVariants({ variant: 'primary', size: 'md' }), 'max-sm:flex-[2]')}
         >
           {isCheckIn ? ui.seeResult : ui.next}
         </button>

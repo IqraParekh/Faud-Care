@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { ChoiceChips } from '@/components/wellbeing/choice-chips'
 import { pebbleKinds } from '@/lib/wellbeing/content'
@@ -28,6 +28,7 @@ type Pebble = { id: number; tone: string; reflection: string }
 export function LeaveAPebble() {
   const [pebbles, setPebbles] = useState<Pebble[]>([])
   const [settled, setSettled] = useState(true)
+  const waterRef = useRef<HTMLDivElement>(null)
   const latest = pebbles.at(-1)
 
   useEffect(() => {
@@ -48,13 +49,16 @@ export function LeaveAPebble() {
       return [...prev, next].slice(-places.length)
     })
     setSettled(false)
+    // Make sure the water is on screen before the pebble falls.
+    waterRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
   }
 
   return (
     <div>
       <div
+        ref={waterRef}
         aria-hidden="true"
-        className="relative mx-auto h-72 max-w-2xl overflow-hidden rounded-3xl border border-border bg-card sm:h-80"
+        className="fuad-water relative mx-auto h-56 max-w-2xl scroll-mt-24 overflow-hidden rounded-3xl border border-border bg-card sm:h-80"
       >
         <div className="absolute inset-x-0 bottom-0 top-[34%] bg-linear-to-b from-mist/50 to-teal/45" />
         <div className="absolute inset-x-0 top-[34%] h-px bg-teal/30" />
@@ -77,7 +81,7 @@ export function LeaveAPebble() {
         })}
       </div>
 
-      <div aria-live="polite" className="mx-auto mt-8 flex min-h-20 max-w-xl items-center justify-center text-center">
+      <div aria-live="polite" className="mx-auto mt-6 flex min-h-20 sm:mt-8 max-w-xl items-center justify-center text-center">
         {latest && settled ? (
           <p key={latest.id} className="fuad-rise text-balance font-heading text-xl leading-relaxed text-navy">
             {latest.reflection}
@@ -92,9 +96,10 @@ export function LeaveAPebble() {
         options={pebbleKinds}
         onSelect={leave}
         disabled={!settled}
+        mobile="stack"
         className="mt-4"
       />
-      <p className="mt-6 text-center text-xs text-muted-foreground">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
         Nothing is saved or shared. The pebbles are gone when you leave the page.
       </p>
     </div>

@@ -13,7 +13,7 @@ export async function Intro() {
       <div className="mx-auto max-w-4xl text-center">
         <Reveal
           as="span"
-          className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-sage"
+          className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-[0.22em] text-sage"
         >
           {eyebrow}
         </Reveal>

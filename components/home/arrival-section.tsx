@@ -16,7 +16,7 @@ export function ArrivalSection() {
         />
         <ArrivalCheckIn />
         <p className="mt-10 text-center text-sm">
-          <Link href="/quiz" className="text-navy underline decoration-sage/60 underline-offset-4 transition-colors duration-500 hover:text-sage">
+          <Link href="/quiz" className="inline-flex min-h-11 items-center text-navy underline decoration-sage/60 underline-offset-4 transition-colors duration-500 hover:text-sage">
             Or wander over to Know yourself, gently
           </Link>
         </p>

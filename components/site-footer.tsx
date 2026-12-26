@@ -34,7 +34,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Start a Conversation on WhatsApp"
-                className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/20 text-ivory/80 transition-colors hover:border-ivory/50 hover:text-ivory"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-ivory/20 text-ivory/80 transition-colors hover:border-ivory/50 hover:text-ivory"
               >
                 <MessageCircle className="size-4" />
               </a>
@@ -42,7 +42,7 @@ export function SiteFooter() {
             <a
               href={`mailto:${settings.contact.email}`}
               aria-label="Email FUAD"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/20 text-ivory/80 transition-colors hover:border-ivory/50 hover:text-ivory"
+              className="inline-flex size-11 items-center justify-center rounded-full border border-ivory/20 text-ivory/80 transition-colors hover:border-ivory/50 hover:text-ivory"
             >
               <Mail className="size-4" />
             </a>
@@ -53,7 +53,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/20 text-ivory/80 transition-colors hover:border-ivory/50 hover:text-ivory"
+                className="inline-flex size-11 items-center justify-center rounded-full border border-ivory/20 text-ivory/80 transition-colors hover:border-ivory/50 hover:text-ivory"
               >
                 <SocialIcon platform={platform} className="size-4" />
               </a>
@@ -62,15 +62,15 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-ivory/50">
+          <h2 className="text-[13px] font-medium uppercase tracking-[0.2em] text-ivory/50">
             Explore
           </h2>
-          <ul className="mt-5 flex flex-col gap-3">
+          <ul className="mt-3 grid grid-cols-2 gap-x-6 md:flex md:flex-col">
             {footerNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="text-sm text-ivory/75 transition-colors hover:text-ivory"
+                  className="flex min-h-11 items-center text-[15px] text-ivory/75 transition-colors hover:text-ivory lg:min-h-9 md:text-sm"
                 >
                   {item.label}
                 </Link>
@@ -80,14 +80,14 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-xs font-medium uppercase tracking-[0.2em] text-ivory/50">
+          <h2 className="text-[13px] font-medium uppercase tracking-[0.2em] text-ivory/50">
             Get in touch
           </h2>
-          <ul className="mt-5 flex flex-col gap-3 text-sm text-ivory/75">
+          <ul className="mt-3 flex flex-col text-[15px] text-ivory/75 md:text-sm [&>li]:flex [&>li]:min-h-11 [&>li]:items-center lg:[&>li]:min-h-9">
             <li>
               <a
                 href={`mailto:${settings.contact.email}`}
-                className="transition-colors hover:text-ivory"
+                className="inline-flex min-h-11 items-center transition-colors hover:text-ivory lg:min-h-9"
               >
                 {settings.contact.email}
               </a>
@@ -98,7 +98,7 @@ export function SiteFooter() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-ivory"
+                  className="inline-flex min-h-11 items-center transition-colors hover:text-ivory lg:min-h-9"
                 >
                   WhatsApp {settings.whatsapp.displayNumber}
                 </a>
@@ -111,12 +111,12 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-ivory/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-ivory/50 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-ivory/50 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
             &copy; {year} {settings.name}. All rights reserved.
           </p>
           <p>
-            <Link href="/privacy" className="transition-colors hover:text-ivory">
+            <Link href="/privacy" className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-ivory">
               Privacy
             </Link>
           </p>
