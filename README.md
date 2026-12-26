@@ -49,6 +49,13 @@ Google Form setup checklist:
   For multi-page forms, rely on the Google confirmation message instead.
 - Non-Google links (Zoom, YouTube…) keep opening in a new tab.
 
+## Know yourself, gently (/quiz and the homepage check-in)
+
+Small interactions in `components/wellbeing/`: the arrival check-in (homepage), and Leave a Pebble,
+the 60-second pause and reflection cards (`/quiz`, below the quizzes). All wording is in
+`lib/wellbeing/content.ts`. What a visitor chooses stays in the browser tab's memory: it is not stored,
+sent, put in the URL or passed to analytics or Meta. Please keep it that way for anything added here.
+
 ## Quizzes (/quiz)
 
 No-login quizzes, starting with `/quiz/coping` and `/quiz/relationships`. Every result has its own

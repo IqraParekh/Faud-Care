@@ -123,3 +123,33 @@
 @keyframes fuadHide { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 html:not([data-hydrated]) .fuad-reveal { animation: fuadShow 0.01s linear 2.5s forwards; }
 html:not([data-hydrated]) .fuad-loader { animation: fuadHide 0.01s linear 2.5s forwards; }
+
+/* "Know yourself, gently" interactions: slow and soft. The reduced-motion rule above shortens them to nothing. */
+@keyframes fuadRise { from { opacity: 0; transform: translateY(10px); } }
+.fuad-rise { animation: fuadRise 0.8s ease-out both; }
+
+@keyframes fuadCardTurn { from { opacity: 0; transform: rotateY(-75deg); } }
+.fuad-card-turn { animation: fuadCardTurn 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
+
+/* Falls through the air, slows at the water, then drifts down to rest. */
+@keyframes fuadPebble {
+  0% { opacity: 0; transform: translate(-50%, -270px); animation-timing-function: ease-in; }
+  8% { opacity: 1; }
+  30% { transform: translate(-50%, -170px); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
+  65% { transform: translate(calc(-50% + 7px), -60px) rotate(7deg); }
+  100% { transform: translate(-50%, 0); }
+}
+.fuad-pebble { transform: translate(-50%, 0); animation: fuadPebble 2.6s both; }
+
+@keyframes fuadRipple {
+  from { opacity: 0.9; transform: translate(-50%, -50%) scale(0.15); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+}
+.fuad-ripple { opacity: 0; animation: fuadRipple 2.2s ease-out 0.75s forwards; }
+
+.fuad-breath { transition-property: transform; transition-timing-function: ease-in-out; }
+@media (prefers-reduced-motion: reduce) {
+  /* The words guide the breath instead of the moving circle. */
+  .fuad-breath { transform: none !important; }
+  .fuad-ripple { display: none; }
+}

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getQuiz, getQuizSlugs } from '@/lib/quiz/content'
 import { QuizRunner } from '@/components/quiz/quiz-runner'
+import { getRelatedReading } from '@/lib/wellbeing/related'
 import { BreadcrumbSchema } from '@/components/seo-schema'
 
 export async function generateStaticParams() {
@@ -29,6 +30,7 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
   const { quiz: slug } = await params
   const quiz = await getQuiz(slug)
   if (!quiz) notFound()
+  const related = await getRelatedReading(slug)
 
   return (
     <>
@@ -42,7 +44,7 @@ export default async function QuizPage({ params }: { params: Promise<Params> }) 
       <section className="px-4 py-10 sm:px-8 md:py-16">
         <div className="mx-auto max-w-2xl">
           {/* key: start fresh when moving from one quiz to the other */}
-          <QuizRunner key={quiz.slug} quiz={quiz} />
+          <QuizRunner key={quiz.slug} quiz={quiz} related={related} />
         </div>
       </section>
     </>

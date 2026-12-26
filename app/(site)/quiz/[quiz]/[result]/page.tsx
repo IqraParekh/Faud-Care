@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { getAllQuizzes, getQuiz } from '@/lib/quiz/content'
 import { allComboSlugs, parseComboSlug, shortName, tieHeading } from '@/lib/quiz/scoring'
 import { QuizResult } from '@/components/quiz/quiz-result'
+import { getRelatedReading } from '@/lib/wellbeing/related'
 import { BreadcrumbSchema } from '@/components/seo-schema'
 import { siteConfig } from '@/lib/site-config'
 
@@ -61,6 +62,7 @@ export default async function QuizResultPage({ params }: { params: Promise<Param
   const found = await resolve(slug, segment)
   if (!found) notFound()
   const { quiz, typeSlugs } = found
+  const related = await getRelatedReading(slug)
 
   return (
     <>
@@ -74,7 +76,7 @@ export default async function QuizResultPage({ params }: { params: Promise<Param
       />
       <section className="px-4 py-10 sm:px-8 md:py-16">
         <div className="mx-auto max-w-2xl">
-          <QuizResult quiz={quiz} typeSlugs={typeSlugs} mode="shared" />
+          <QuizResult quiz={quiz} typeSlugs={typeSlugs} mode="shared" related={related} />
         </div>
       </section>
     </>

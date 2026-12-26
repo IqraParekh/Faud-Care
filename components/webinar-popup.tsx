@@ -7,6 +7,7 @@ import { Dialog } from '@base-ui/react/dialog'
 import { X } from 'lucide-react'
 import { isPixelExcluded, trackMeta } from '@/lib/meta-pixel'
 import { webinar } from '@/lib/webinar'
+import { isQuiet } from '@/lib/wellbeing/quiet'
 
 /** Backup for browsers that block sessionStorage. */
 let shownThisVisit = false
@@ -55,11 +56,18 @@ export function WebinarPopup() {
 
     let cancelled = false
     const poster = new Image()
-    const timer = window.setTimeout(() => {
+    let timer = 0
+    const show = () => {
+      // Never interrupt someone taking a pause; look again shortly.
+      if (isQuiet()) {
+        timer = window.setTimeout(show, webinar.delayMs)
+        return
+      }
       poster
         .decode()
         .then(() => {
           if (cancelled || alreadyShown()) return
+          if (isQuiet()) return show()
           markShown()
           setOpen(true)
           trackMeta('ViewContent', webinar.metaParams)
@@ -67,7 +75,8 @@ export function WebinarPopup() {
         .catch(() => {
           // Poster missing or blocked: show nothing, track nothing.
         })
-    }, webinar.delayMs)
+    }
+    timer = window.setTimeout(show, webinar.delayMs)
     poster.src = webinar.posterSrc
 
     return () => {

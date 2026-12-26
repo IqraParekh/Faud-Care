@@ -2,6 +2,7 @@
   "translations": {
     "en": {
       "disclaimer": "This quiz is for reflection, not diagnosis. Your result describes a tendency, not who you are.",
+      "lengthNote": "{total} questions · about {minutes} min",
       "startButton": "Start the quiz",
       "startEmailNote": "At the end you can optionally leave your email to hear from Fuad. You don't need to: your result shows without it.",
       "questionOf": "Question {n} of {total}",
@@ -17,6 +18,11 @@
       "tieTwo": "You're a {a} with a {b} streak.",
       "tieMany": "You draw on several styles.",
       "resultEyebrow": "Your result",
+      "nextHeading": "Where would you like to go from here?",
+      "nextNote": "Nowhere is a fine answer too.",
+      "nextPause": "Take a short pause",
+      "nextRead": "Read about {title}",
+      "nextSupport": "See how FUAD can support you",
       "bookSession": "Book a session",
       "exploreWorkshops": "Explore workshops",
       "retake": "Retake quiz",
@@ -38,7 +44,7 @@
       "emailInvalid": "Please enter a valid email address.",
       "privacyLink": "Privacy policy",
       "allQuizzes": "All quizzes",
-      "quizzesTitle": "Fuad quizzes",
+      "quizzesTitle": "Know yourself, gently.",
       "quizzesIntro": "Short quizzes to help you reflect. No login, no email needed, about 2 minutes each."
     }
   }

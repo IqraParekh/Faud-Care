@@ -3,6 +3,11 @@ import Link from 'next/link'
 import { getAllQuizzes, getQuizUi } from '@/lib/quiz/content'
 import { EmptyState } from '@/components/empty-state'
 import { PageHero } from '@/components/page-hero'
+import { SectionHeading } from '@/components/section-heading'
+import { LeaveAPebble } from '@/components/wellbeing/leave-a-pebble'
+import { OneMinutePause } from '@/components/wellbeing/one-minute-pause'
+import { ReflectionCards } from '@/components/wellbeing/reflection-cards'
+import { fillTemplate, quizMinutes } from '@/lib/quiz/scoring'
 import { Reveal } from '@/components/reveal'
 import { ctaVariants } from '@/components/ui/cta'
 import { BreadcrumbSchema } from '@/components/seo-schema'
@@ -17,7 +22,7 @@ export function generateMetadata(): Metadata {
   }
 }
 
-/** Lists every quiz. Quizzes are managed in Admin → Quizzes. */
+/** "Know yourself, gently": the quizzes (managed in Admin → Quizzes) and the quiet interactions. */
 export default async function QuizzesPage() {
   const quizzes = await getAllQuizzes()
   const ui = getQuizUi()
@@ -31,21 +36,30 @@ export default async function QuizzesPage() {
         ]}
       />
       <PageHero
-        eyebrow="Quizzes"
+        eyebrow="A space to pause"
         title={ui.quizzesTitle}
-        description={ui.quizzesIntro}
+        description="A few small ways to pause, reflect and understand yourself a little better. No login, and nothing to get right."
         breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Quizzes' }]}
       />
 
-      <section className="px-5 py-16 sm:px-8 md:py-24">
+      <section className="px-5 py-20 sm:px-8 md:py-28">
         <div className="mx-auto max-w-5xl">
+          <Reveal>
+            <SectionHeading title="Notice your patterns" description={ui.quizzesIntro} className="mb-12" />
+          </Reveal>
           {quizzes.length === 0 && <EmptyState message="New quizzes are on their way. Please check back soon." />}
-          <div className="grid gap-5 md:grid-cols-2">
+          <div className="grid gap-6 md:grid-cols-2">
             {quizzes.map((quiz, i) => (
-              <Reveal key={quiz.slug} delay={i * 60} className="h-full">
-                <article className="flex h-full flex-col items-start gap-4 rounded-3xl border border-border bg-card p-6 sm:p-8">
-                  <h2 className="text-balance text-2xl leading-snug text-navy">{quiz.copy.title}</h2>
-                  <p className="text-pretty leading-relaxed text-muted-foreground">{quiz.copy.description}</p>
+              <Reveal key={quiz.slug} delay={i * 100} className="h-full">
+                <article className="flex h-full flex-col items-start gap-4 rounded-3xl border border-border bg-card p-6 transition-all duration-700 ease-out hover:-translate-y-1 hover:border-sage/50 hover:shadow-[0_24px_50px_-36px_rgba(35,55,79,0.5)] sm:p-9">
+                  <p className="text-sm text-muted-foreground">
+                    {fillTemplate(quiz.ui.lengthNote, {
+                      total: quiz.copy.questions.length,
+                      minutes: quizMinutes(quiz.copy.questions.length),
+                    })}
+                  </p>
+                  <h3 className="text-balance text-2xl leading-snug text-navy">{quiz.copy.title}</h3>
+                  <p className="mb-3 text-pretty leading-relaxed text-muted-foreground">{quiz.copy.description}</p>
                   <Link
                     href={`/quiz/${quiz.slug}`}
                     aria-label={`${quiz.ui.takeThis}: ${quiz.copy.title}`}
@@ -63,6 +77,49 @@ export default async function QuizzesPage() {
             </p>
           )}
         </div>
+      </section>
+
+      <section id="reflect" className="scroll-mt-18 bg-secondary/40 px-5 py-20 sm:px-8 md:py-28">
+        <Reveal className="mx-auto max-w-3xl">
+          <SectionHeading
+            align="center"
+            title="Take a moment to reflect"
+            description="Draw a card and sit with the question for as long as you like."
+            className="mb-10"
+          />
+          <ReflectionCards />
+        </Reveal>
+      </section>
+
+      <section id="pebble" className="scroll-mt-18 px-5 py-20 sm:px-8 md:py-28">
+        <Reveal className="mx-auto max-w-3xl">
+          <SectionHeading
+            align="center"
+            eyebrow="Leave a pebble"
+            title="What’s something you’re carrying today?"
+            className="mb-10"
+          />
+          <LeaveAPebble />
+        </Reveal>
+      </section>
+
+      <section id="pause" className="scroll-mt-18 bg-mist/25 px-5 py-20 sm:px-8 md:py-28">
+        <Reveal className="mx-auto flex max-w-3xl flex-col items-center">
+          <SectionHeading
+            align="center"
+            title="A minute, just for you"
+            description="Six slow breaths, with gentle words to follow. No sound."
+            className="mb-8"
+          />
+          <OneMinutePause variant="primary" size="lg" />
+          <p className="mt-14 max-w-md text-pretty text-center text-sm leading-relaxed text-muted-foreground">
+            And if you’d ever like to talk something through with a person,{' '}
+            <Link href="/support" className="text-navy underline underline-offset-4">
+              FUAD’s support is here
+            </Link>
+            .
+          </p>
+        </Reveal>
       </section>
     </>
   )

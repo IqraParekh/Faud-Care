@@ -65,3 +65,8 @@ export function shuffleIndexes(length: number): number[] {
   }
   return arr
 }
+
+/** Rough time to finish, at about 12 seconds a question. */
+export function quizMinutes(questions: number): number {
+  return Math.max(1, Math.round((questions * 12) / 60))
+}

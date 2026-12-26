@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { siteConfig } from '@/lib/site-config'
 import { Hero } from '@/components/home/hero'
 import { Intro } from '@/components/home/intro'
+import { ArrivalSection } from '@/components/home/arrival-section'
 import { ServicesSection } from '@/components/home/services-section'
 import { ApproachSection } from '@/components/home/approach-section'
 import { WhySection } from '@/components/home/why-section'
@@ -26,6 +27,7 @@ export default function HomePage() {
       <WebsiteSchema />
       <Hero />
       <Intro />
+      <ArrivalSection />
       <ServicesSection />
       <SupportTeaser />
       <ApproachSection />

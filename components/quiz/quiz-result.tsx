@@ -8,9 +8,11 @@ import { siteConfig } from '@/lib/site-config'
 import { ctaVariants } from '@/components/ui/cta'
 import { BookingButton } from '@/components/booking-button'
 import { EmailSignup } from '@/components/quiz/email-signup'
+import { OneMinutePause } from '@/components/wellbeing/one-minute-pause'
 import { track } from '@/lib/quiz/analytics'
-import { comboSlug, shortName, tieHeading } from '@/lib/quiz/scoring'
+import { comboSlug, fillTemplate, shortName, tieHeading } from '@/lib/quiz/scoring'
 import type { ResolvedQuiz } from '@/lib/quiz/types'
+import type { RelatedReading } from '@/lib/wellbeing/related'
 
 type Props = {
   quiz: ResolvedQuiz
@@ -21,9 +23,11 @@ type Props = {
   /** Show the gentle support message above the result (never stored or sent). */
   showSupport?: boolean
   onRetake?: () => void
+  /** Something on this site to read next. */
+  related: RelatedReading
 }
 
-export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetake }: Props) {
+export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetake, related }: Props) {
   const { ui, copy } = quiz
   const headingRef = useRef<HTMLHeadingElement>(null)
   const [copied, setCopied] = useState(false)
@@ -84,23 +88,25 @@ export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetak
         <p className="text-pretty rounded-2xl bg-secondary/50 px-5 py-4 text-sm text-navy">{ui.sharedIntro}</p>
       )}
 
-      <article className="flex flex-col gap-6 rounded-3xl border border-border bg-card p-6 sm:p-9">
-        <header className="flex flex-col gap-3">
-          <span className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-sage">
-            <span className="h-px w-6 bg-sage/60" aria-hidden="true" />
+      <article className="fuad-rise flex flex-col gap-6 overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-9">
+        <header className="relative -mx-6 -mt-6 flex flex-col gap-3 overflow-hidden bg-navy px-6 pb-9 pt-10 sm:-mx-9 sm:-mt-9 sm:px-9 sm:pb-11 sm:pt-12">
+          <span aria-hidden="true" className="absolute -right-14 -top-16 size-52 rounded-full border border-ivory/10" />
+          <span aria-hidden="true" className="absolute -right-4 -top-6 size-32 rounded-full bg-sage/25" />
+          <span className="relative flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-mist">
+            <span className="h-px w-6 bg-mist/60" aria-hidden="true" />
             {ui.resultEyebrow} · {copy.shortTitle}
           </span>
           <h1
             ref={headingRef}
             tabIndex={-1}
-            className="text-balance text-3xl leading-[1.15] text-navy outline-none sm:text-4xl"
+            className="text-balance relative text-3xl leading-[1.15] text-ivory outline-none sm:text-4xl"
           >
             {heading}
           </h1>
         </header>
 
         {results.map((r, i) => (
-          <div key={typeSlugs[i]} className={cn('flex flex-col gap-5', multiple && 'border-t border-border pt-6')}>
+          <div key={typeSlugs[i]} className={cn('flex flex-col gap-5', i > 0 && 'border-t border-border pt-6')}>
             {multiple ? (
               <h2 className="text-2xl text-navy">{r.name}</h2>
             ) : null}
@@ -152,47 +158,81 @@ export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetak
         </div>
       </article>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <span onClickCapture={click('book_session')} className="contents">
-          <BookingButton label={ui.bookSession} variant="primary" size="md" />
-        </span>
-        <Link
-          href="/events"
-          onClick={click('workshops')}
-          className={cn(ctaVariants({ variant: 'navy', size: 'md' }))}
-        >
-          {ui.exploreWorkshops}
-        </Link>
-        {mode === 'fresh' ? (
-          <button
-            type="button"
-            onClick={() => {
-              track('quiz_click', { quiz: quiz.slug, button: 'retake' })
-              onRetake?.()
-            }}
-            className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}
-          >
-            {ui.retake}
-          </button>
-        ) : (
+      <p className="text-pretty text-center text-sm leading-relaxed text-muted-foreground">
+        {ui.disclaimer}
+      </p>
+
+      <section aria-labelledby="quiz-next-heading" className="flex flex-col gap-5 py-4">
+        <div>
+          <h2 id="quiz-next-heading" className="text-xl text-navy">
+            {mode === 'shared' ? ui.sharedIntro : ui.nextHeading}
+          </h2>
+          {mode === 'fresh' && <p className="mt-1 text-sm text-muted-foreground">{ui.nextNote}</p>}
+        </div>
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          {mode === 'shared' && (
+            <Link
+              href={`/quiz/${quiz.slug}`}
+              onClick={click('take_this')}
+              className={cn(ctaVariants({ variant: 'primary', size: 'md' }))}
+            >
+              {ui.takeThis}
+            </Link>
+          )}
+          <span onClickCapture={click('pause')} className="contents">
+            <OneMinutePause label={ui.nextPause} />
+          </span>
+          {quiz.otherSlug && (
+            <Link
+              href={`/quiz/${quiz.otherSlug}`}
+              onClick={click('take_other')}
+              className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}
+            >
+              {ui.takeOther}
+            </Link>
+          )}
           <Link
-            href={`/quiz/${quiz.slug}`}
-            onClick={click('take_this')}
+            href={related.href}
+            onClick={click('read')}
             className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}
           >
-            {ui.takeThis}
+            {related.href.startsWith('/services/') ? fillTemplate(ui.nextRead, { title: related.title }) : related.title}
           </Link>
-        )}
-        {quiz.otherSlug && (
           <Link
-            href={`/quiz/${quiz.otherSlug}`}
-            onClick={click('take_other')}
+            href="/support"
+            onClick={click('support')}
             className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}
           >
-            {ui.takeOther}
+            {ui.nextSupport}
           </Link>
-        )}
-      </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          {mode === 'fresh' && (
+            <button
+              type="button"
+              onClick={() => {
+                track('quiz_click', { quiz: quiz.slug, button: 'retake' })
+                onRetake?.()
+              }}
+              className={cn(ctaVariants({ variant: 'ghost', size: 'sm' }), 'px-0')}
+            >
+              {ui.retake}
+            </button>
+          )}
+          <Link
+            href="/events"
+            onClick={click('workshops')}
+            className={cn(ctaVariants({ variant: 'ghost', size: 'sm' }), 'px-0')}
+          >
+            {ui.exploreWorkshops}
+          </Link>
+          <span onClickCapture={click('book_session')} className="contents">
+            <BookingButton label={ui.bookSession} variant="ghost" size="sm" className="px-0" showIcon={false} hideFallbackNote />
+          </span>
+        </div>
+      </section>
 
       <section aria-labelledby="quiz-share-heading" className="rounded-3xl border border-border bg-card p-6 sm:p-8">
         <h2 id="quiz-share-heading" className="text-xl text-navy">
@@ -229,10 +269,6 @@ export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetak
       </section>
 
       {quiz.emailSignup && <EmailSignup ui={ui} source={quiz.slug} />}
-
-      <p className="text-pretty text-center text-xs leading-relaxed text-muted-foreground">
-        {ui.disclaimer}
-      </p>
     </div>
   )
 }

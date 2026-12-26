@@ -5,8 +5,9 @@ import { cn } from '@/lib/utils'
 import { ctaVariants } from '@/components/ui/cta'
 import { QuizResult } from '@/components/quiz/quiz-result'
 import { track } from '@/lib/quiz/analytics'
-import { comboSlug, fillTemplate, shuffleIndexes, winningLetters } from '@/lib/quiz/scoring'
+import { comboSlug, fillTemplate, quizMinutes, shuffleIndexes, winningLetters } from '@/lib/quiz/scoring'
 import type { Letter, ResolvedQuiz } from '@/lib/quiz/types'
+import type { RelatedReading } from '@/lib/wellbeing/related'
 
 type Step = 'start' | number | 'checkin' | 'result'
 
@@ -17,7 +18,7 @@ type Step = 'start' | number | 'checkin' | 'result'
  * result appears the address bar is switched to the shareable result link
  * (which contains the result only, never the answers).
  */
-export function QuizRunner({ quiz }: { quiz: ResolvedQuiz }) {
+export function QuizRunner({ quiz, related }: { quiz: ResolvedQuiz; related: RelatedReading }) {
   const { copy, ui } = quiz
   const total = copy.questions.length
 
@@ -86,6 +87,7 @@ export function QuizRunner({ quiz }: { quiz: ResolvedQuiz }) {
         mode="fresh"
         showSupport={checkIn !== null && quiz.supportOnAnswers.includes(checkIn)}
         onRetake={retake}
+        related={related}
       />
     )
   }
@@ -93,7 +95,7 @@ export function QuizRunner({ quiz }: { quiz: ResolvedQuiz }) {
   // ---------- start ----------
   if (step === 'start') {
     return (
-      <div className="flex flex-col gap-6 rounded-3xl border border-border bg-card p-6 sm:p-10">
+      <div className="fuad-rise flex flex-col gap-6 rounded-3xl border border-border bg-card p-6 sm:p-10">
         <span className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-sage">
           <span className="h-px w-6 bg-sage/60" aria-hidden="true" />
           Fuad
@@ -106,6 +108,9 @@ export function QuizRunner({ quiz }: { quiz: ResolvedQuiz }) {
           {copy.title}
         </h1>
         <p className="text-pretty text-lg leading-relaxed text-muted-foreground">{copy.intro}</p>
+        <p className="text-sm font-medium text-navy/80">
+          {fillTemplate(ui.lengthNote, { total, minutes: quizMinutes(total) })}
+        </p>
         {quiz.emailSignup && <p className="text-pretty text-sm text-muted-foreground">{ui.startEmailNote}</p>}
         <p className="text-pretty rounded-2xl bg-secondary/50 px-5 py-4 text-sm leading-relaxed text-navy">
           {ui.disclaimer}
@@ -182,11 +187,12 @@ export function QuizRunner({ quiz }: { quiz: ResolvedQuiz }) {
           aria-valuenow={percent}
           className="h-2 w-full overflow-hidden rounded-full bg-muted"
         >
-          <div className="h-full rounded-full bg-sage transition-all duration-300" style={{ width: `${percent}%` }} />
+          <div className="h-full rounded-full bg-sage transition-all duration-700 ease-out" style={{ width: `${percent}%` }} />
         </div>
       </div>
 
-      <div className="rounded-3xl border border-border bg-card p-5 sm:p-9">
+      {/* key: each question eases in */}
+      <div key={String(step)} className="fuad-rise rounded-3xl border border-border bg-card p-5 sm:p-9">
         <h2
           id={headingId}
           ref={headingRef}
@@ -208,7 +214,7 @@ export function QuizRunner({ quiz }: { quiz: ResolvedQuiz }) {
               />
               <span
                 className={cn(
-                  'flex min-h-14 items-center rounded-2xl border bg-background px-5 py-4 text-base leading-snug text-navy transition-colors',
+                  'flex min-h-14 items-center rounded-2xl border bg-background px-5 py-4 text-base leading-snug text-navy transition-colors duration-500',
                   'hover:border-sage/60 peer-focus-visible:ring-2 peer-focus-visible:ring-ring/70 peer-focus-visible:ring-offset-2',
                   o.selected ? 'border-sage bg-sage/15 font-medium' : 'border-border',
                 )}
