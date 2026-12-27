@@ -42,7 +42,7 @@ export function SiteHeader() {
           : 'border-b border-transparent bg-transparent',
       )}
     >
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-6 px-5 py-4 sm:px-8">
+      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-3 px-5 sm:gap-6 py-4 sm:px-8">
         <LogoLink height={20} priority />
 
         <nav aria-label="Primary" className="hidden items-center gap-5 xl:gap-8 lg:flex">
@@ -71,16 +71,22 @@ export function SiteHeader() {
           <BookingButton size="sm" hideFallbackNote />
         </div>
 
+        <div className="flex items-center gap-1.5 lg:hidden">
+        {/* Booking stays in sight on phones too, not only inside the menu. */}
+        <div className="max-[359px]:hidden">
+          <BookingButton size="sm" showIcon={false} hideFallbackNote className="px-4 whitespace-nowrap max-sm:tracking-normal" />
+        </div>
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="-mr-2 inline-flex size-12 items-center justify-center rounded-full text-navy transition-colors hover:bg-navy/5 lg:hidden"
+          className="-mr-2 inline-flex size-12 items-center justify-center rounded-full text-navy transition-colors hover:bg-navy/5"
         >
           {open ? <X className="size-6" /> : <Menu className="size-6" />}
         </button>
+        </div>
       </div>
 
       {/* Mobile menu: links sit at the bottom, within reach of a thumb */}

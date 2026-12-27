@@ -4,7 +4,7 @@ import { getAllQuizzes, getQuizUi } from '@/lib/quiz/content'
 import { EmptyState } from '@/components/empty-state'
 import { PageHero } from '@/components/page-hero'
 import { SectionHeading } from '@/components/section-heading'
-import { LeaveAPebble } from '@/components/wellbeing/leave-a-pebble'
+import { LoosenTheKnot } from '@/components/wellbeing/loosen-the-knot'
 import { OneMinutePause } from '@/components/wellbeing/one-minute-pause'
 import { ReflectionCards } from '@/components/wellbeing/reflection-cards'
 import { fillTemplate, quizMinutes } from '@/lib/quiz/scoring'
@@ -91,15 +91,16 @@ export default async function QuizzesPage() {
         </Reveal>
       </section>
 
-      <section id="pebble" className="scroll-mt-18 px-5 py-20 sm:px-8 md:py-28">
+      <section id="knot" className="scroll-mt-18 overflow-hidden px-5 py-20 sm:px-8 md:py-28">
         <Reveal className="mx-auto max-w-3xl">
           <SectionHeading
             align="center"
-            eyebrow="Leave a pebble"
-            title="What’s something you’re carrying today?"
+            eyebrow="Loosen the knot"
+            title="What’s feeling tangled today?"
+            description="Choose one, then press and hold to loosen it. You can also just tap."
             className="mb-10"
           />
-          <LeaveAPebble />
+          <LoosenTheKnot />
         </Reveal>
       </section>
 

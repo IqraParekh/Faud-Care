@@ -1,12 +1,22 @@
 import { SiteImage } from '@/components/site-image'
+import { Fragment } from 'react'
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { getPageContent } from '@/lib/content/page-content'
-import { Reveal } from '@/components/reveal'
+import { HeroShell } from '@/components/home/hero-shell'
+import { HeroThread } from '@/components/home/hero-thread'
 import { BookingButton } from '@/components/booking-button'
 import { WhatsAppButton } from '@/components/whatsapp-button'
 import { ctaVariants } from '@/components/ui/cta'
 import { cn } from '@/lib/utils'
+
+/** One is shown, by the visitor's own time of day (see .fuad-hero in globals.css). */
+const greetings = [
+  ['morning', 'Good morning. Start gently today.'],
+  ['afternoon', 'Good afternoon. There’s room for you here.'],
+  ['evening', 'Good evening. Let the day settle.'],
+  ['night', 'It’s late, and you’re welcome here.'],
+]
 
 export async function Hero() {
   const c = await getPageContent()
@@ -14,84 +24,73 @@ export async function Hero() {
   const description = c.text('home.hero_description')
   const secondaryCta = c.text('home.hero_secondary_cta')
   const secondaryHref = c.text('home.hero_secondary_href') || '/support'
+  const secondaryClass = cn(
+    ctaVariants({ variant: 'outline', size: 'lg' }),
+    'border-foreground/25 text-foreground hover:border-foreground hover:bg-foreground hover:text-background max-sm:w-full',
+  )
   const external = /^https?:\/\//i.test(secondaryHref)
 
   return (
-    <section className="relative overflow-hidden px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-16">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <div className="flex flex-col gap-7">
-          <Reveal
-            as="span"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 text-[13px] font-medium uppercase tracking-[0.18em] text-sage"
-          >
-            <span className="size-1.5 rounded-full bg-sage" aria-hidden="true" />
-            {c.text('home.hero_eyebrow')}
-          </Reveal>
+    <HeroShell className="overflow-hidden pb-16 md:pb-24">
+      <div className="mx-auto max-w-6xl px-5 pt-8 sm:px-8 md:pt-14">
+        <p className="fuad-rise mb-3 text-[17px] text-muted-foreground">
+          {greetings.map(([part, text]) => (
+            <span key={part} data-greet={part}>
+              {text}
+            </span>
+          ))}
+        </p>
+        <h1 className="max-w-[15em] text-balance text-4xl leading-[1.1] text-foreground sm:text-5xl lg:text-6xl">
+          {heading.split(' ').map((word, i) => (
+            <Fragment key={i}>
+              <span className="fuad-rise inline-block" style={{ animationDelay: `${0.2 + i * 0.12}s` }}>
+                {word}
+              </span>{' '}
+            </Fragment>
+          ))}
+        </h1>
+      </div>
 
-          <Reveal delay={60}>
-            <h1 className="text-balance text-4xl leading-[1.08] text-navy sm:text-5xl lg:text-6xl">
-              {heading}
-            </h1>
-          </Reveal>
+      <HeroThread />
 
-          <Reveal delay={120}>
-            <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-              {description}
-            </p>
-          </Reveal>
+      <div className="mx-auto mt-8 grid max-w-6xl items-center gap-10 px-5 sm:px-8 md:mt-10 lg:grid-cols-2 lg:gap-16">
+        <div className="flex flex-col gap-6">
+          <p className="max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">{description}</p>
 
-          <Reveal
-            delay={180}
-            className="flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center"
-          >
-            <BookingButton size="lg" hideFallbackNote />
+          <div className="flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center">
+            <BookingButton size="lg" hideFallbackNote className="max-sm:w-full" />
             {external ? (
-              <a
-                href={secondaryHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(ctaVariants({ variant: 'outline', size: 'lg' }))}
-              >
+              <a href={secondaryHref} target="_blank" rel="noopener noreferrer" className={secondaryClass}>
                 {secondaryCta}
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </a>
             ) : (
-              <Link
-                href={secondaryHref}
-                className={cn(ctaVariants({ variant: 'outline', size: 'lg' }))}
-              >
+              <Link href={secondaryHref} className={secondaryClass}>
                 {secondaryCta}
                 <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </Link>
             )}
-          </Reveal>
+          </div>
 
-          <Reveal delay={220}>
-            <WhatsAppButton variant="ghost" size="sm" className="-ml-1 px-1" />
-          </Reveal>
+          <WhatsAppButton
+            variant="ghost"
+            size="sm"
+            className="-ml-1 w-fit px-1 text-foreground hover:text-foreground/70"
+          />
         </div>
 
-        <Reveal delay={120} className="relative">
-          <div className="relative aspect-4/5 overflow-hidden rounded-[2rem] border border-border shadow-[0_30px_70px_-40px_rgba(35,55,79,0.5)] sm:aspect-4/3 lg:aspect-4/5">
-            <SiteImage
-              src={c.text('home.hero_image') || '/hero.png'}
-              alt="A calm, sunlit interior with a soft armchair and plants"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover"
-            />
-          </div>
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-8 -left-8 -z-10 size-40 rounded-full bg-beige/60 blur-2xl"
+        <div className="relative aspect-4/3 overflow-hidden rounded-[2rem] border border-border">
+          <SiteImage
+            src={c.text('home.hero_image') || '/hero.png'}
+            alt="A calm, sunlit interior with a soft armchair and plants"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 45vw"
+            className="fuad-drift object-cover"
           />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -right-6 -top-6 -z-10 size-32 rounded-full bg-mist/70 blur-2xl"
-          />
-        </Reveal>
+          <div aria-hidden="true" className="fuad-hero-tint absolute inset-0" />
+        </div>
       </div>
-    </section>
+    </HeroShell>
   )
 }

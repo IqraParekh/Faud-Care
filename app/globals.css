@@ -141,29 +141,42 @@ html:not([data-hydrated]) .fuad-loader { animation: fuadHide 0.01s linear 2.5s f
 @keyframes fuadCardTurn { from { opacity: 0; transform: rotateY(-75deg); } }
 .fuad-card-turn { animation: fuadCardTurn 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
 
-/* How far a pebble falls: matches the height of the water on phones and larger screens. */
-.fuad-water { --fall: 190px; }
-@media (min-width: 40rem) { .fuad-water { --fall: 270px; } }
+/* Press and hold without selecting text or opening the phone's own menu. */
+.fuad-hold { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 
-/* Falls through the air, slows at the water, then drifts down to rest. */
-@keyframes fuadPebble {
-  0% { opacity: 0; transform: translate(-50%, calc(var(--fall) * -1)); animation-timing-function: ease-in; }
-  8% { opacity: 1; }
-  30% { transform: translate(-50%, calc(var(--fall) * -0.63)); animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1); }
-  65% { transform: translate(calc(-50% + 7px), calc(var(--fall) * -0.22)) rotate(7deg); }
-  100% { transform: translate(-50%, 0); }
+/* Homepage opening: colours and greeting follow the visitor's time of day. */
+.fuad-hero {
+  --thread: #82957f;
+  --thread-ground: var(--background);
+  background: var(--background);
+  color: var(--foreground);
 }
-.fuad-pebble { transform: translate(-50%, 0); animation: fuadPebble 2.6s both; }
-
-@keyframes fuadRipple {
-  from { opacity: 0.9; transform: translate(-50%, -50%) scale(0.15); }
-  to { opacity: 0; transform: translate(-50%, -50%) scale(1.6); }
+.fuad-hero[data-part='evening'] {
+  --background: #eadfca;
+  --border: #cfc0a2;
+  --muted-foreground: #4d5763;
+  --thread: #6c8b8e;
 }
-.fuad-ripple { opacity: 0; animation: fuadRipple 2.2s ease-out 0.75s forwards; }
+.fuad-hero[data-part='night'] {
+  --background: #1d2f45;
+  --foreground: #f5f2e9;
+  --border: #45566b;
+  --muted-foreground: #c8d0c5;
+  --thread: #dfceb2;
+}
+.fuad-hero [data-greet] { display: none; }
+.fuad-hero:not([data-part]) [data-greet='afternoon'],
+.fuad-hero[data-part='morning'] [data-greet='morning'],
+.fuad-hero[data-part='afternoon'] [data-greet='afternoon'],
+.fuad-hero[data-part='evening'] [data-greet='evening'],
+.fuad-hero[data-part='night'] [data-greet='night'] { display: inline; }
+.fuad-hero[data-part='evening'] .fuad-hero-tint { background: rgb(185 133 75 / 0.2); }
+.fuad-hero[data-part='night'] .fuad-hero-tint { background: rgb(20 37 58 / 0.52); }
+@keyframes fuadDrift { from { transform: scale(1.02); } to { transform: scale(1.09) translate(-1.5%, 1%); } }
+.fuad-drift { animation: fuadDrift 26s ease-in-out infinite alternate; }
 
 .fuad-breath { transition-property: transform; transition-timing-function: ease-in-out; }
 @media (prefers-reduced-motion: reduce) {
   /* The words guide the breath instead of the moving circle. */
   .fuad-breath { transform: none !important; }
-  .fuad-ripple { display: none; }
 }

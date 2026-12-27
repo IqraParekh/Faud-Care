@@ -45,6 +45,7 @@ function isPopupExcluded(pathname: string): boolean {
 export function WebinarPopup() {
   const pathname = usePathname()
   const excluded = isPopupExcluded(pathname)
+  const isHome = pathname === '/'
   const [ready, setReady] = useState(false)
   const [open, setOpen] = useState(false)
   const leadSent = useRef(false)
@@ -78,7 +79,15 @@ export function WebinarPopup() {
           // Poster missing or blocked: show nothing, track nothing.
         })
     }
-    timer = window.setTimeout(show, webinar.delayMs)
+    const landed = Date.now()
+    const onScroll = () => {
+      if (window.scrollY < 120) return
+      window.removeEventListener('scroll', onScroll)
+      window.clearTimeout(timer)
+      timer = window.setTimeout(show, Math.max(600, webinar.delayMs - (Date.now() - landed)))
+    }
+    if (isHome) window.addEventListener('scroll', onScroll, { passive: true })
+    timer = window.setTimeout(show, isHome ? webinar.homeDelayMs : webinar.delayMs)
     // Let the page's own content load first.
     poster.fetchPriority = 'low'
     poster.src = webinar.posterSrc
@@ -86,8 +95,9 @@ export function WebinarPopup() {
     return () => {
       cancelled = true
       window.clearTimeout(timer)
+      window.removeEventListener('scroll', onScroll)
     }
-  }, [excluded])
+  }, [excluded, isHome])
 
   function onRegister() {
     if (!leadSent.current) {

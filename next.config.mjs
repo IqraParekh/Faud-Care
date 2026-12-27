@@ -34,7 +34,21 @@ const nextConfig = {
   },
 
   async headers() {
+    // Hostinger's CDN may keep a page for one minute, then must fetch it again,
+    // so a new deployment shows up quickly. Next.js would otherwise allow an old
+    // copy to be served for up to a year.
+    const freshPages = [
+      '/',
+      '/:page(about|contact|counsellors|events|faqs|privacy|quiz|services|support|testimonials)',
+      '/:section(counsellors|quiz|services)/:slug',
+      '/quiz/:quiz/:result',
+    ].map((source) => ({
+      source,
+      headers: [{ key: 'Cache-Control', value: 'public, max-age=0, s-maxage=60, must-revalidate' }],
+    }))
+
     return [
+      ...freshPages,
       {
         source: '/:path*',
         headers: [

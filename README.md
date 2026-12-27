@@ -51,7 +51,7 @@ Google Form setup checklist:
 
 ## Know yourself, gently (/quiz and the homepage check-in)
 
-Small interactions in `components/wellbeing/`: the arrival check-in (homepage), and Leave a Pebble,
+Small interactions in `components/wellbeing/`: the arrival check-in (homepage), and Loosen the Knot,
 the 60-second pause and reflection cards (`/quiz`, below the quizzes). All wording is in
 `lib/wellbeing/content.ts`. What a visitor chooses stays in the browser tab's memory: it is not stored,
 sent, put in the URL or passed to analytics or Meta. Please keep it that way for anything added here.

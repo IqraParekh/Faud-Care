@@ -34,14 +34,14 @@ export const arrivals: Arrival[] = [
     id: 'heavy',
     label: 'Heavy',
     reflection: 'Thank you for being honest about that. You don’t have to explain it or fix it right now.',
-    explore: { label: 'Put something down for a moment', href: '/quiz#pebble' },
+    explore: { label: 'Loosen a knot', href: '/quiz#knot' },
     offerSupport: true,
   },
   {
     id: 'overwhelmed',
     label: 'Overwhelmed',
     reflection: 'Before you continue, take one slow breath. One thing at a time is enough.',
-    explore: { label: 'Explore something that may help', href: '/quiz#pebble' },
+    explore: { label: 'Explore something that may help', href: '/quiz#knot' },
     offerSupport: true,
   },
   {
@@ -52,53 +52,31 @@ export const arrivals: Arrival[] = [
   },
 ]
 
-// ---------- "Leave a pebble" ----------
+// ---------- "Loosen the knot" ----------
 
-export type PebbleKind = {
+export type Tangle = {
   id: string
   label: string
-  /** Tailwind background class, from the FUAD palette. */
-  tone: string
-  /** Shown one after another as more pebbles are left. */
-  reflections: string[]
+  /** Thread colour. */
+  color: string
+  /** Shown once the knot has opened. */
+  reflection: string
 }
 
-export const pebbleKinds: PebbleKind[] = [
+export const tangles: Tangle[] = [
+  { id: 'worry', label: 'A worry', color: '#6c8b8e', reflection: 'It didn’t have to come undone all at once.' },
+  { id: 'hurt', label: 'A hurt', color: '#a98467', reflection: 'Gently is still a way forward.' },
   {
-    id: 'carrying',
-    label: 'Something I’m carrying',
-    tone: 'bg-navy',
-    reflections: [
-      'Not everything you carry needs to be carried alone.',
-      'You can set it down for a moment. It’s all right to rest your hands.',
-    ],
+    id: 'decision',
+    label: 'A decision',
+    color: '#23374f',
+    reflection: 'You don’t need the whole answer to find one loose end.',
   },
   {
-    id: 'grateful',
-    label: 'Something I’m grateful for',
-    tone: 'bg-beige',
-    reflections: [
-      'Small good things count too. Let this one stay with you a little longer.',
-      'Noticing it is its own kind of thank you.',
-    ],
-  },
-  {
-    id: 'thinking',
-    label: 'Something I’m thinking about',
-    tone: 'bg-teal',
-    reflections: [
-      'Some thoughts need time more than they need answers.',
-      'You can come back to this one. It doesn’t have to be settled today.',
-    ],
-  },
-  {
-    id: 'letting-go',
-    label: 'Something I need to let go of',
-    tone: 'bg-sage',
-    reflections: [
-      'Letting go rarely happens all at once. This can be one small part of it.',
-      'You’re allowed to loosen your grip before you feel ready to open your hand.',
-    ],
+    id: 'unsaid',
+    label: 'Something unsaid',
+    color: '#82957f',
+    reflection: 'Some words need a little room before they’re ready.',
   },
 ]
 
