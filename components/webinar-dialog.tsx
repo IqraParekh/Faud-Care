@@ -3,7 +3,9 @@
 import { useRef } from 'react'
 import Link from 'next/link'
 import { Dialog } from '@base-ui/react/dialog'
-import { X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
+import { cn } from '@/lib/utils'
+import { ctaVariants } from '@/components/ui/cta'
 import { webinar } from '@/lib/webinar'
 
 type Props = { open: boolean; onOpenChange: (open: boolean) => void; onRegister: () => void }
@@ -38,8 +40,16 @@ export default function WebinarDialog({ open, onOpenChange, onRegister }: Props)
             <img
               src={webinar.posterSrc}
               alt={webinar.posterAlt}
-              className="block h-auto max-h-[calc(100dvh-7rem)] w-auto max-w-[min(calc(100vw-2rem),36rem)] rounded-lg"
+              className="block h-auto max-h-[calc(100dvh-11rem)] w-auto max-w-[min(calc(100vw-2rem),36rem)] rounded-lg"
             />
+          </Link>
+          <Link
+            href={webinar.registrationPath}
+            onClick={onRegister}
+            className={cn(ctaVariants({ variant: 'primary', size: 'lg' }), 'h-13 w-full bg-ivory text-navy hover:bg-white focus-visible:ring-ivory')}
+          >
+            {webinar.registerLabel}
+            <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </Dialog.Popup>
       </Dialog.Portal>
