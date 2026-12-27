@@ -6,6 +6,8 @@ import { getPublishedEventById, formatEventDate } from '@/lib/content/events'
 import { resolveFormEmbedUrl, isGoogleFormUrl } from '@/lib/google-form'
 import { RegistrationEmbed } from '@/components/events/registration-embed'
 import { BreadcrumbSchema } from '@/components/seo-schema'
+import { SiteImage } from '@/components/site-image'
+import { webinar } from '@/lib/webinar'
 import { cn } from '@/lib/utils'
 import { ctaVariants } from '@/components/ui/cta'
 
@@ -96,7 +98,18 @@ export default async function EventRegisterPage({ params }: { params: Promise<Pa
               </Link>
             </div>
           ) : embedUrl ? (
-            <RegistrationEmbed src={embedUrl} eventTitle={event.title} />
+            <>
+              {webinar.registrationPath === `/events/${event.id}/register` && (
+                <SiteImage
+                  {...webinar.formHeader}
+                  alt={webinar.formHeader.alt}
+                  priority
+                  sizes="(max-width: 800px) 100vw, 768px"
+                  className="mb-4 h-auto w-full rounded-2xl border border-border sm:rounded-3xl"
+                />
+              )}
+              <RegistrationEmbed src={embedUrl} eventTitle={event.title} />
+            </>
           ) : (
             <div className="flex flex-col items-center gap-4 rounded-3xl border border-dashed border-border bg-card/60 px-8 py-14 text-center">
               <p className="text-lg text-navy">We couldn&rsquo;t load the registration form just now.</p>

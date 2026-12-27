@@ -7,6 +7,16 @@ export const webinar = {
   registerLabel: 'Register for free',
   /** This event's own registration page (Admin → Events → Navigating Disagreement). */
   registrationPath: '/events/c821c386-83c1-46db-963c-c2a424886ba5/register',
+  /**
+   * The Google Form's own header image. Google leaves it out when a form is
+   * shown inside another site, so the registration page shows it instead.
+   */
+  formHeader: {
+    src: '/webinar-form-header.png',
+    width: 1559,
+    height: 385,
+    alt: 'Navigating Disagreements, a FUAD webinar with Muhammad Adeel Hanif. 09 January 2027, 6:30 PM (PKT), online, free registration.',
+  },
   /** The popup stops appearing once the webinar is over (7:30 PM PKT). */
   endsAt: '2027-01-09T19:30:00+05:00',
   delayMs: 4000,
