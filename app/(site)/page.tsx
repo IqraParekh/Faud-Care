@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { siteConfig } from '@/lib/site-config'
 import { Hero } from '@/components/home/hero'
 import { Intro } from '@/components/home/intro'
-import { ArrivalSection } from '@/components/home/arrival-section'
+import { SittingSection } from '@/components/home/sitting-section'
+import { KnowYourselfSection } from '@/components/home/know-yourself-section'
+import { DiscoverSection } from '@/components/home/discover-section'
 import { ServicesSection } from '@/components/home/services-section'
 import { ApproachSection } from '@/components/home/approach-section'
 import { WhySection } from '@/components/home/why-section'
@@ -26,14 +28,17 @@ export default function HomePage() {
     <>
       <WebsiteSchema />
       <Hero />
+      {/* Notice, pause, reflect, understand, explore … then support, when it's wanted. */}
+      <SittingSection />
       <Intro />
-      <ArrivalSection />
+      <KnowYourselfSection />
+      <DiscoverSection />
       <ServicesSection />
+      <CounsellorsSection />
       <SupportTeaser />
       <ApproachSection />
       <WhySection />
       <EventsTeaser />
-      <CounsellorsSection />
       {/* Testimonials take the place a pricing section would have had.
           Renders nothing until a real testimonial is published from /admin. */}
       <TestimonialsSection />

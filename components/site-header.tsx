@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils'
 import { mainNav } from '@/lib/site-config'
 import { LogoLink } from './logo'
 import { BookingButton } from './booking-button'
+import { WhatsAppButton } from './whatsapp-button'
 
 export function SiteHeader() {
   const pathname = usePathname()
@@ -72,10 +73,19 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-1.5 lg:hidden">
-        {/* Booking stays in sight on phones too, not only inside the menu. */}
-        <div className="max-[359px]:hidden">
-          <BookingButton size="sm" showIcon={false} hideFallbackNote className="px-4 whitespace-nowrap max-sm:tracking-normal" />
-        </div>
+        {/* Starting a conversation stays in sight on phones too, in a short form that leaves room to breathe. */}
+        <WhatsAppButton
+          variant="primary"
+          size="sm"
+          label={
+            <>
+              <span className="sm:hidden">Chat</span>
+              <span className="max-sm:hidden">Start a Conversation</span>
+            </>
+          }
+          ariaLabel="Chat: Start a Conversation (opens WhatsApp)"
+          className="px-4 whitespace-nowrap"
+        />
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}

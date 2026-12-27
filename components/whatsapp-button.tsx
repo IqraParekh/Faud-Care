@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import { MessageCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { buildWhatsappUrl } from '@/lib/whatsapp'
@@ -9,7 +10,9 @@ import { ctaVariants, type CtaVariantProps } from './ui/cta'
 type WhatsAppButtonProps = CtaVariantProps & {
   /** the message to prefill; defaults to the standard enquiry */
   message?: string
-  label?: string
+  label?: ReactNode
+  /** Needed when the label is not plain text. */
+  ariaLabel?: string
   className?: string
   showIcon?: boolean
 }
@@ -21,6 +24,7 @@ type WhatsAppButtonProps = CtaVariantProps & {
 export function WhatsAppButton({
   message,
   label = 'Start a Conversation',
+  ariaLabel = `${label} (opens WhatsApp)`,
   variant = 'outline',
   size,
   className,
@@ -35,7 +39,7 @@ export function WhatsAppButton({
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`${label} (opens WhatsApp)`}
+      aria-label={ariaLabel}
       className={cn(ctaVariants({ variant, size }), className)}
     >
       {showIcon && <MessageCircle className="size-4" aria-hidden="true" />}

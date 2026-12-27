@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Dialog } from '@base-ui/react/dialog'
-import { X } from 'lucide-react'
+import { ArrowRight, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ctaVariants } from '@/components/ui/cta'
 import { setQuiet } from '@/lib/wellbeing/quiet'
@@ -76,6 +76,7 @@ function Breathing() {
         </p>
         <Dialog.Close ref={continueRef} className={cn(ctaVariants({ variant: 'outlineLight', size: 'md' }))}>
           Continue exploring
+          <ArrowRight className="size-4" aria-hidden="true" />
         </Dialog.Close>
       </div>
     )

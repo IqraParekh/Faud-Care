@@ -4,10 +4,11 @@ import { ArrowUpRight } from 'lucide-react'
 import type { Counsellor } from '@/lib/content/counsellors'
 import { TO_BE_CONFIRMED } from '@/lib/content/counsellors'
 import { LogoMark } from '@/components/logo'
+import { cn } from '@/lib/utils'
 
 const PLACEHOLDER_PHOTOS = ['', '/placeholder.svg', '/counsellor-placeholder.png']
 
-function specialization(c: Counsellor): string {
+export function specialization(c: Counsellor): string {
   const real = (list: string[]) => list.filter((v) => v && v !== TO_BE_CONFIRMED)
   const fromLists = real(c.specialties).concat(real(c.areas))
   if (fromLists.length > 0) return fromLists.slice(0, 3).join(' · ')
@@ -15,14 +16,19 @@ function specialization(c: Counsellor): string {
 }
 
 /** Small round visual: the FUAD logo until a real photo is added in the admin panel. */
-function Visual({ counsellor }: { counsellor: Counsellor }) {
+export function CounsellorPhoto({ counsellor, size = 'sm' }: { counsellor: Counsellor; size?: 'sm' | 'lg' }) {
   const hasPhoto = !PLACEHOLDER_PHOTOS.includes(counsellor.photo)
   return (
-    <span className="relative inline-flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-secondary/60">
+    <span
+      className={cn(
+        'relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-secondary/60',
+        size === 'lg' ? 'size-18 sm:size-20' : 'size-12',
+      )}
+    >
       {hasPhoto ? (
-        <SiteImage src={counsellor.photo} alt="" fill sizes="48px" className="object-cover" />
+        <SiteImage src={counsellor.photo} alt="" fill sizes={size === 'lg' ? '80px' : '48px'} className="object-cover" />
       ) : (
-        <LogoMark height={9} />
+        <LogoMark height={size === 'lg' ? 13 : 9} />
       )}
     </span>
   )
@@ -48,7 +54,7 @@ export function CounsellorList({ counsellors }: { counsellors: Counsellor[] }) {
             className="grid gap-3 px-5 py-5 transition-colors hover:bg-secondary/30 md:grid-cols-[1.1fr_1fr_1.8fr_auto] md:items-center md:gap-6 md:px-6"
           >
             <div className="flex items-center gap-4">
-              <Visual counsellor={c} />
+              <CounsellorPhoto counsellor={c} />
               <h3 className="text-base text-navy">{c.name}</h3>
             </div>
             <p className="text-sm font-medium text-sage md:text-navy/75">{specialization(c)}</p>

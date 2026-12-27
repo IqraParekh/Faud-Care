@@ -120,7 +120,9 @@ export function whileVisible(el: Element, frame: (now: number, dt: number) => vo
     frame(now, dt)
     id = requestAnimationFrame(tick)
   }
-  const observer = new IntersectionObserver(([entry]) => {
+  const observer = new IntersectionObserver((entries) => {
+    // Several changes can arrive at once: only the latest counts.
+    const entry = entries[entries.length - 1]
     cancelAnimationFrame(id)
     last = 0
     if (entry.isIntersecting) id = requestAnimationFrame(tick)

@@ -50,10 +50,10 @@ export function HeroThread() {
 
   return (
     <>
-      <canvas ref={canvasRef} aria-hidden="true" className="block h-[clamp(9.5rem,25vw,15rem)] w-full touch-pan-y" />
+      <canvas ref={canvasRef} aria-hidden="true" className="block h-[clamp(9rem,19vw,14rem)] w-full max-sm:-my-1 touch-pan-y" />
       <p
         className={cn(
-          '-mt-1 px-5 text-center text-[15px] text-muted-foreground transition-opacity duration-[1600ms]',
+          '-mt-5 px-5 sm:-mt-2 text-center text-[15px] text-muted-foreground transition-opacity duration-[1600ms]',
           calm ? 'opacity-100' : 'opacity-0',
         )}
       >

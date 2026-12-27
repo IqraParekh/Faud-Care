@@ -4,14 +4,13 @@ import { getAllQuizzes, getQuizUi } from '@/lib/quiz/content'
 import { EmptyState } from '@/components/empty-state'
 import { PageHero } from '@/components/page-hero'
 import { SectionHeading } from '@/components/section-heading'
-import { LoosenTheKnot } from '@/components/wellbeing/loosen-the-knot'
+import { SittingWithYou } from '@/components/wellbeing/sitting-with-you'
+import { QuizCards } from '@/components/quiz/quiz-cards'
+import { getExploreLinks } from '@/lib/wellbeing/discover'
 import { OneMinutePause } from '@/components/wellbeing/one-minute-pause'
 import { ReflectionCards } from '@/components/wellbeing/reflection-cards'
-import { fillTemplate, quizMinutes } from '@/lib/quiz/scoring'
 import { Reveal } from '@/components/reveal'
-import { ctaVariants } from '@/components/ui/cta'
 import { BreadcrumbSchema } from '@/components/seo-schema'
-import { cn } from '@/lib/utils'
 
 export function generateMetadata(): Metadata {
   const ui = getQuizUi()
@@ -48,29 +47,7 @@ export default async function QuizzesPage() {
             <SectionHeading title="Notice your patterns" description={ui.quizzesIntro} className="mb-12" />
           </Reveal>
           {quizzes.length === 0 && <EmptyState message="New quizzes are on their way. Please check back soon." />}
-          <div className="grid gap-6 md:grid-cols-2">
-            {quizzes.map((quiz, i) => (
-              <Reveal key={quiz.slug} delay={i * 100} className="h-full">
-                <article className="flex h-full flex-col items-start gap-4 rounded-3xl border border-border bg-card p-6 transition-all duration-700 ease-out hover:-translate-y-1 hover:border-sage/50 hover:shadow-[0_24px_50px_-36px_rgba(35,55,79,0.5)] sm:p-9">
-                  <p className="text-sm text-muted-foreground">
-                    {fillTemplate(quiz.ui.lengthNote, {
-                      total: quiz.copy.questions.length,
-                      minutes: quizMinutes(quiz.copy.questions.length),
-                    })}
-                  </p>
-                  <h3 className="text-balance text-2xl leading-snug text-navy">{quiz.copy.title}</h3>
-                  <p className="mb-3 text-pretty leading-relaxed text-muted-foreground">{quiz.copy.description}</p>
-                  <Link
-                    href={`/quiz/${quiz.slug}`}
-                    aria-label={`${quiz.ui.takeThis}: ${quiz.copy.title}`}
-                    className={cn(ctaVariants({ variant: 'primary', size: 'md' }), 'mt-auto')}
-                  >
-                    {quiz.ui.takeThis}
-                  </Link>
-                </article>
-              </Reveal>
-            ))}
-          </div>
+          <QuizCards quizzes={quizzes} />
           {quizzes.length > 0 && (
             <p className="mt-10 text-pretty text-center text-sm leading-relaxed text-muted-foreground">
               {ui.disclaimer}
@@ -91,17 +68,9 @@ export default async function QuizzesPage() {
         </Reveal>
       </section>
 
-      <section id="knot" className="scroll-mt-18 overflow-hidden px-5 py-20 sm:px-8 md:py-28">
-        <Reveal className="mx-auto max-w-3xl">
-          <SectionHeading
-            align="center"
-            eyebrow="Loosen the knot"
-            title="What’s feeling tangled today?"
-            description="Choose one, then press and hold to loosen it. You can also just tap."
-            className="mb-10"
-          />
-          <LoosenTheKnot />
-        </Reveal>
+      <section id="knot" className="fuad-room-ground scroll-mt-18 overflow-hidden py-20 md:py-28">
+        <SectionHeading align="center" title="What’s sitting with you today?" className="mb-8 px-5" />
+        <SittingWithYou explore={await getExploreLinks()} />
       </section>
 
       <section id="pause" className="scroll-mt-18 bg-mist/25 px-5 py-20 sm:px-8 md:py-28">

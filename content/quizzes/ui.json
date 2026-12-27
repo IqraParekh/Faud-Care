@@ -18,15 +18,17 @@
       "tieTwo": "You're a {a} with a {b} streak.",
       "tieMany": "You draw on several styles.",
       "resultEyebrow": "Your result",
+      "startingPoint": "Your result is a starting point, not a label.",
+      "nextReflection": "Read a related reflection",
       "nextHeading": "Where would you like to go from here?",
       "nextNote": "Nowhere is a fine answer too.",
       "nextPause": "Take a short pause",
       "nextRead": "Read about {title}",
-      "nextSupport": "See how FUAD can support you",
+      "nextSupport": "Explore FUAD support",
       "bookSession": "Book a session",
       "exploreWorkshops": "Explore workshops",
       "retake": "Retake quiz",
-      "takeOther": "Take another quiz",
+      "takeOther": "Try another quiz",
       "takeThis": "Take this quiz",
       "sharedIntro": "Someone shared this result with you. Curious what yours would be?",
       "shareHeading": "Share your result",
@@ -45,7 +47,7 @@
       "privacyLink": "Privacy policy",
       "allQuizzes": "All quizzes",
       "quizzesTitle": "Know yourself, gently.",
-      "quizzesIntro": "Short quizzes to help you reflect. No login, no email needed, about 2 minutes each."
+      "quizzesIntro": "A few minutes of reflection can sometimes reveal what we overlook in everyday life."
     }
   }
 }

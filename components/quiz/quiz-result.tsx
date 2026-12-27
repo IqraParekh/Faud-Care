@@ -9,6 +9,7 @@ import { ctaVariants } from '@/components/ui/cta'
 import { BookingButton } from '@/components/booking-button'
 import { EmailSignup } from '@/components/quiz/email-signup'
 import { OneMinutePause } from '@/components/wellbeing/one-minute-pause'
+import { RelatedReflection } from '@/components/quiz/related-reflection'
 import { track } from '@/lib/quiz/analytics'
 import { comboSlug, fillTemplate, shortName, tieHeading } from '@/lib/quiz/scoring'
 import type { ResolvedQuiz } from '@/lib/quiz/types'
@@ -162,9 +163,10 @@ export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetak
         </div>
       </article>
 
-      <p className="text-pretty text-center text-sm leading-relaxed text-muted-foreground">
-        {ui.disclaimer}
-      </p>
+      <div className="text-center">
+        <p className="text-balance font-heading text-lg text-navy">{ui.startingPoint}</p>
+        <p className="mt-2 text-pretty text-sm leading-relaxed text-muted-foreground">{ui.disclaimer}</p>
+      </div>
 
       <section aria-labelledby="quiz-next-heading" className="flex flex-col gap-5 py-4">
         <div>
@@ -184,9 +186,7 @@ export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetak
               {ui.takeThis}
             </Link>
           )}
-          <span onClickCapture={click('pause')} className="contents">
-            <OneMinutePause label={ui.nextPause} />
-          </span>
+          <RelatedReflection label={ui.nextReflection} theme={related.theme} onOpen={click('reflection')} />
           {quiz.otherSlug && (
             <Link
               href={`/quiz/${quiz.otherSlug}`}
@@ -197,19 +197,15 @@ export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetak
             </Link>
           )}
           <Link
-            href={related.href}
-            onClick={click('read')}
-            className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}
-          >
-            {related.href.startsWith('/services/') ? fillTemplate(ui.nextRead, { title: related.title }) : related.title}
-          </Link>
-          <Link
             href="/support"
             onClick={click('support')}
             className={cn(ctaVariants({ variant: 'outline', size: 'md' }))}
           >
             {ui.nextSupport}
           </Link>
+          <span onClickCapture={click('pause')} className="contents">
+            <OneMinutePause label={ui.nextPause} />
+          </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
@@ -225,6 +221,13 @@ export function QuizResult({ quiz, typeSlugs, mode, showSupport = false, onRetak
               {ui.retake}
             </button>
           )}
+          <Link
+            href={related.href}
+            onClick={click('read')}
+            className={cn(ctaVariants({ variant: 'ghost', size: 'sm' }), 'px-0')}
+          >
+            {related.href.startsWith('/services/') ? fillTemplate(ui.nextRead, { title: related.title }) : related.title}
+          </Link>
           <Link
             href="/events"
             onClick={click('workshops')}

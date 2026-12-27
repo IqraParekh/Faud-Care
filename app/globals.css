@@ -141,6 +141,28 @@ html:not([data-hydrated]) .fuad-loader { animation: fuadHide 0.01s linear 2.5s f
 @keyframes fuadCardTurn { from { opacity: 0; transform: rotateY(-75deg); } }
 .fuad-card-turn { animation: fuadCardTurn 0.9s cubic-bezier(0.22, 0.8, 0.3, 1) both; }
 
+/* "What's sitting with you today?": the room takes on a little of what was chosen. */
+.fuad-room-ground {
+  --thread-ground: #eef0e6;
+  background: var(--thread-ground);
+  transition: background-color 1.4s ease;
+}
+.fuad-room-ground:has([data-tone='worry']) { --thread-ground: #e3e9e6; }
+.fuad-room-ground:has([data-tone='hurt']) { --thread-ground: #f0e4d3; }
+.fuad-room-ground:has([data-tone='decision']) { --thread-ground: #e4e7ea; }
+.fuad-room-ground:has([data-tone='unsaid']) { --thread-ground: #e4eadd; }
+
+/* Suggestions that suit the hour. */
+.fuad-hero:not([data-part]) [data-when]:not([data-when~='afternoon']),
+.fuad-hero[data-part='morning'] [data-when]:not([data-when~='morning']),
+.fuad-hero[data-part='afternoon'] [data-when]:not([data-when~='afternoon']),
+.fuad-hero[data-part='evening'] [data-when]:not([data-when~='evening']),
+.fuad-hero[data-part='night'] [data-when]:not([data-when~='night']) { display: none; }
+
+@media (max-width: 1023px) {
+  .fuad-hero:not([data-part='evening'], [data-part='night']) .fuad-suggest { display: none; }
+}
+
 /* Press and hold without selecting text or opening the phone's own menu. */
 .fuad-hold { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 

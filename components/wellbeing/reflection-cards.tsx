@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState, type TouchEvent } from 'react'
+import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import { cn } from '@/lib/utils'
 import { ctaVariants } from '@/components/ui/cta'
 import { ChoiceChips } from '@/components/wellbeing/choice-chips'
@@ -14,6 +14,21 @@ export function ReflectionCards() {
   const [category, setCategory] = useState<string>(ANY)
   const [card, setCard] = useState<ReflectionCard | null>(null)
   const [seen, setSeen] = useState<string[]>([])
+
+  // Links such as /quiz#reflect-emotions open the cards on that theme.
+  useEffect(() => {
+    const openTheme = () => {
+      const theme = /^#reflect-([a-z-]+)$/.exec(window.location.hash)?.[1]
+      const match = cardCategories.find((c) => c.toLowerCase().replace(/\s+/g, '-') === theme)
+      if (!match) return
+      setCategory(match)
+      setCard(null)
+      document.getElementById('reflect')?.scrollIntoView({ block: 'start' })
+    }
+    openTheme()
+    window.addEventListener('hashchange', openTheme)
+    return () => window.removeEventListener('hashchange', openTheme)
+  }, [])
 
   const lastDraw = useRef(0)
   const touchStart = useRef<{ x: number; y: number } | null>(null)

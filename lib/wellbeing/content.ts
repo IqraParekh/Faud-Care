@@ -5,77 +5,48 @@
  * Tone: warm, plain and unhurried. Never diagnose, score or promise an outcome.
  */
 
-// ---------- "How are you arriving today?" ----------
+// ---------- "What's sitting with you today?" ----------
 
-export type Arrival = {
-  id: string
-  label: string
-  reflection: string
-  /** Somewhere on this site that may suit this moment. */
-  explore: { label: string; href: string }
-  /** Quietly mention that people are available to talk to. */
-  offerSupport?: boolean
-}
-
-export const arrivals: Arrival[] = [
-  {
-    id: 'calm',
-    label: 'Calm',
-    reflection: 'It’s good to notice calm when it’s here. There’s nothing you need to do with it.',
-    explore: { label: 'Draw a reflection card', href: '/quiz#reflect' },
-  },
-  {
-    id: 'okay',
-    label: 'Okay',
-    reflection: 'Okay is a perfectly good place to be. You don’t have to make it into anything more.',
-    explore: { label: 'Get to know yourself a little', href: '/quiz' },
-  },
-  {
-    id: 'heavy',
-    label: 'Heavy',
-    reflection: 'Thank you for being honest about that. You don’t have to explain it or fix it right now.',
-    explore: { label: 'Loosen a knot', href: '/quiz#knot' },
-    offerSupport: true,
-  },
-  {
-    id: 'overwhelmed',
-    label: 'Overwhelmed',
-    reflection: 'Before you continue, take one slow breath. One thing at a time is enough.',
-    explore: { label: 'Explore something that may help', href: '/quiz#knot' },
-    offerSupport: true,
-  },
-  {
-    id: 'hopeful',
-    label: 'Hopeful',
-    reflection: 'Hope can be quiet and still be real. Let it keep you company today.',
-    explore: { label: 'Draw a reflection card', href: '/quiz#reflect' },
-  },
-]
-
-// ---------- "Loosen the knot" ----------
+export type TangleId = 'worry' | 'hurt' | 'decision' | 'unsaid'
 
 export type Tangle = {
-  id: string
+  id: TangleId
   label: string
-  /** Thread colour. */
+  /** Thread colour. The room's tint for each id is in globals.css (.fuad-room). */
   color: string
-  /** Shown once the knot has opened. */
+  /** Said as soon as it is chosen. */
+  response: string
+  /** Said once the knot has opened. */
   reflection: string
 }
 
 export const tangles: Tangle[] = [
-  { id: 'worry', label: 'A worry', color: '#6c8b8e', reflection: 'It didn’t have to come undone all at once.' },
-  { id: 'hurt', label: 'A hurt', color: '#a98467', reflection: 'Gently is still a way forward.' },
+  {
+    id: 'worry',
+    label: 'A worry',
+    color: '#6c8b8e',
+    response: 'You don’t have to solve everything right now.',
+    reflection: 'It didn’t have to come undone all at once.',
+  },
+  {
+    id: 'hurt',
+    label: 'A hurt',
+    color: '#a98467',
+    response: 'It’s allowed to matter, even if nobody else saw it.',
+    reflection: 'Gently is still a way forward.',
+  },
   {
     id: 'decision',
     label: 'A decision',
     color: '#23374f',
+    response: 'It’s all right not to know yet.',
     reflection: 'You don’t need the whole answer to find one loose end.',
   },
   {
     id: 'unsaid',
     label: 'Something unsaid',
     color: '#82957f',
+    response: 'You don’t have to say it here. Noticing it is enough for now.',
     reflection: 'Some words need a little room before they’re ready.',
   },
 ]

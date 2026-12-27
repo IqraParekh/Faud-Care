@@ -18,6 +18,8 @@ export function FloatingWhatsApp() {
   const url = buildWhatsappUrl(settings)
   const pathname = usePathname()
   const [reading, setReading] = useState(false)
+  const isHome = pathname === '/'
+  const [arriving, setArriving] = useState(true)
 
   useEffect(() => {
     let last = window.scrollY
@@ -31,6 +33,18 @@ export function FloatingWhatsApp() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // The homepage already opens with "Start a Conversation": wait until its first moments have passed.
+  useEffect(() => {
+    if (!isHome) return
+    const check = () => {
+      const sitting = document.getElementById('sitting')
+      setArriving(Boolean(sitting && sitting.getBoundingClientRect().bottom > window.innerHeight * 0.4))
+    }
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    return () => window.removeEventListener('scroll', check)
+  }, [isHome])
+
   if (!url) return null
 
   return (
@@ -40,6 +54,7 @@ export function FloatingWhatsApp() {
       rel="noopener noreferrer"
       aria-label="Start a Conversation on WhatsApp"
       className={cn(
+        isHome && arriving && 'invisible opacity-0',
         /^\/quiz(\/|$)/.test(pathname) && 'max-lg:hidden',
         reading && 'max-lg:pointer-events-none max-lg:translate-y-24 max-lg:opacity-0 max-lg:focus-visible:translate-y-0 max-lg:focus-visible:opacity-100',
         'group fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-30 inline-flex items-center gap-0 rounded-full bg-sage p-3.5 lg:z-50 lg:p-4 text-ivory shadow-lg shadow-navy/20 transition-all duration-300 hover:gap-2 hover:bg-sage/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:bottom-6 sm:right-6',

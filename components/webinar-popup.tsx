@@ -32,6 +32,13 @@ function markShown() {
   }
 }
 
+/** Someone is taking a pause, or "What's sitting with you today?" is in front of them. */
+function isBusy(): boolean {
+  if (isQuiet()) return true
+  const box = document.getElementById('sitting')?.getBoundingClientRect()
+  return Boolean(box && box.top < window.innerHeight * 0.6 && box.bottom > window.innerHeight * 0.3)
+}
+
 /** Registration pages (the "You're registered" screen is the same page) and quiz results. */
 function isPopupExcluded(pathname: string): boolean {
   return /^\/events\/[^/]+\/register\/?$/.test(pathname) || isPixelExcluded(pathname)
@@ -61,15 +68,15 @@ export function WebinarPopup() {
     const poster = new Image()
     let timer = 0
     const show = () => {
-      // Never interrupt someone taking a pause; look again shortly.
-      if (isQuiet()) {
-        timer = window.setTimeout(show, webinar.delayMs)
+      // Never interrupt someone taking a pause or choosing what's on their mind; look again shortly.
+      if (isBusy()) {
+        timer = window.setTimeout(show, 1500)
         return
       }
       Promise.all([poster.decode(), loadDialog()])
         .then(() => {
           if (cancelled || alreadyShown()) return
-          if (isQuiet()) return show()
+          if (isBusy()) return show()
           markShown()
           setReady(true)
           setOpen(true)
@@ -79,14 +86,6 @@ export function WebinarPopup() {
           // Poster missing or blocked: show nothing, track nothing.
         })
     }
-    const landed = Date.now()
-    const onScroll = () => {
-      if (window.scrollY < 120) return
-      window.removeEventListener('scroll', onScroll)
-      window.clearTimeout(timer)
-      timer = window.setTimeout(show, Math.max(600, webinar.delayMs - (Date.now() - landed)))
-    }
-    if (isHome) window.addEventListener('scroll', onScroll, { passive: true })
     timer = window.setTimeout(show, isHome ? webinar.homeDelayMs : webinar.delayMs)
     // Let the page's own content load first.
     poster.fetchPriority = 'low'
@@ -95,7 +94,6 @@ export function WebinarPopup() {
     return () => {
       cancelled = true
       window.clearTimeout(timer)
-      window.removeEventListener('scroll', onScroll)
     }
   }, [excluded, isHome])
 

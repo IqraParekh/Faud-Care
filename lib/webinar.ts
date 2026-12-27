@@ -20,7 +20,7 @@ export const webinar = {
   /** The popup stops appearing once the webinar is over (7:30 PM PKT). */
   endsAt: '2027-01-09T19:30:00+05:00',
   delayMs: 4000,
-  /** On the homepage it waits for the first scroll, or this long, so the opening is seen first. */
+  /** On the homepage it waits longer, and never opens over "What's sitting with you today?". */
   homeDelayMs: 12000,
   /** Remembers, for this browsing session, that the popup was shown. */
   sessionKey: 'fuad_webinar_navigating_disagreement',
